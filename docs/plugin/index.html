@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview - CurseStone docs</title>
+<meta name="description" content="CurseStone loads two kinds of plugins from the plugins/ folder:">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/plugin/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/plugin/">
+<meta property="og:title" content="Overview - CurseStone docs">
+<meta property="og:description" content="CurseStone loads two kinds of plugins from the plugins/ folder:">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=1e915c7259">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>Overview</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html" aria-current="page">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html" aria-current="page">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Plugins</p><h1>Overview</h1>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#load-order">Load order</a></li><li><a href="#managing-plugins">Managing plugins</a></li><li><a href="#limits">Limits</a></li><li><a href="#packet-hooks">Packet hooks</a></li></ul></nav>
+<p>CurseStone loads two kinds of plugins from the <code>plugins/</code> folder:</p>
+<div class="table"><table><thead><tr><th>Kind</th><th>Form</th><th>Language</th></tr></thead><tbody><tr><td><a href="../lua/index.html">Lua plugin</a></td><td>A folder with a <code>plugin.yml</code> manifest</td><td>Lua 5.4, bundled with the server</td></tr><tr><td><a href="../native/index.html">Native plugin</a></td><td>A bare <code>.so</code> or <code>.dll</code> file, with no manifest</td><td>C++20, built with the portable SDK</td></tr></tbody></table></div>
+<p>A folder is always a Lua plugin. A <code>plugin.yml</code> that points to a library is refused with a hint to move the library out of the folder into <code>plugins/</code> and delete the manifest.</p>
+<h2 id="load-order">Load order</h2>
+<p>Lua plugins declare <code>depend</code>, <code>softdepend</code> and <code>loadBefore</code> in their manifest. The server orders them so that dependencies load first. A plugin whose required dependency is missing fails to load with a diagnostic that suggests installing it or moving it to <code>softdepend</code>.</p>
+<h2 id="managing-plugins">Managing plugins</h2>
+<ul><li><code>/plugins</code> lists the loaded plugins.</li><li><code>/plugins reload</code> reloads them.</li></ul>
+<h2 id="limits">Limits</h2>
+<p>Lua plugins run in a sandbox with three limits, set in <code>cursestone.yml</code>:</p>
+<div class="table"><table><thead><tr><th>Option</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>settings.plugin-instruction-limit</code></td><td><code>1000000</code></td><td>Lua instructions per call.</td></tr><tr><td><code>settings.plugin-time-limit-ms</code></td><td><code>100</code></td><td>Milliseconds per call.</td></tr><tr><td><code>settings.plugin-max-errors</code></td><td><code>10</code></td><td>Consecutive errors before the plugin is disabled.</td></tr></tbody></table></div>
+<p>Native plugins run inside the server process and are not sandboxed. Install only native plugins you trust.</p>
+<h2 id="packet-hooks">Packet hooks</h2>
+<p>Plugins can read and react to network packets through the optional receive and send hooks. They are off by default: enable <code>settings.plugin-packet-hooks</code> in <code>cursestone.yml</code>, and each plugin must also opt in at runtime.</p>
+<div class="pager"><a class="prev" href="../server/diagnostics.html"><span>Previous</span>Diagnostics</a><a class="next" href="../lua/index.html"><span>Next</span>Lua plugins</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

@@ -1,274 +1,104 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#151618">
-  <meta name="color-scheme" content="dark light">
-
-  <meta name="google-site-verification" content="P1u87IMeJi1VSChB75rFF7ZxoOtfo-86W7kAqHWEe-c">
-
-  <title>CurseStone - Minecraft Server Software</title>
-  <meta name="description" content="Discover CurseStone, Minecraft server software. Explore its features, documentation, and development.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://cursestoneorg.github.io/">
-
-  <!--- Open Graph --->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="CurseStone">
-  <meta property="og:locale" content="es_ES">
-  <meta property="og:url" content="https://cursestoneorg.github.io/">
-  <meta property="og:title" content="CurseStone - Servidor de código abierto para Minecraft PE 0.15.x">
-  <meta property="og:description" content="Software de servidor de código abierto para Minecraft: Pocket Edition 0.15.x escrito en C++20. Alto rendimiento, plugins en Lua, documentación y desarrollo.">
-  <meta property="og:image" content="https://socialify.dev/CurseStoneORG/CurseStone/image?description=1&amp;font=Inter&amp;forks=1&amp;issues=1&amp;logo=https%3A%2F%2Fraw.githubusercontent.com%2FCurseStoneORG%2FCurseStone%2Fstable%2Flogo.svg&amp;name=1&amp;owner=1&amp;pattern=Transparent&amp;pulls=1&amp;stargazers=1&amp;theme=Dark">
-  <meta property="og:image:alt" content="CurseStone, servidor de Minecraft Pocket Edition">
-
-  <!-- Twitter / X -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="CurseStone - Servidor de código abierto para Minecraft PE 0.15.x">
-  <meta name="twitter:description" content="Servidor de código abierto para Minecraft PE 0.15.x escrito en C++20. Alto rendimiento, plugins en Lua y documentación.">
-  <meta name="twitter:image" content="https://socialify.dev/CurseStoneORG/CurseStone/image?description=1&amp;font=Inter&amp;forks=1&amp;issues=1&amp;logo=https%3A%2F%2Fraw.githubusercontent.com%2FCurseStoneORG%2FCurseStone%2Fstable%2Flogo.svg&amp;name=1&amp;owner=1&amp;pattern=Transparent&amp;pulls=1&amp;stargazers=1&amp;theme=Dark">
-
-  <!-- Datos estructurados -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareSourceCode",
-    "name": "CurseStone",
-    "description": "Software de servidor de código abierto para Minecraft: Pocket Edition 0.15.x escrito en C++20, enfocado en alto rendimiento.",
-    "url": "https://cursestoneorg.github.io/",
-    "codeRepository": "https://github.com/CurseStoneORG/CurseStone",
-    "downloadUrl": "https://cursestoneorg.github.io/releases/",
-    "programmingLanguage": ["C++"],
-    "runtimePlatform": "Linux, macOS, Windows, Android (Termux)",
-    "license": "https://github.com/CurseStoneORG/CurseStone"
-  }
-  </script>
-
-  <link rel="icon" href="https://raw.githubusercontent.com/CurseStoneORG/CurseStone/stable/logo.svg" type="image/svg+xml">
-
-  <script src="js/theme-init.js"></script>
-
-  <link rel="preload" href="fonts/Minecraft.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="fonts/Minecraft-Bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-  <style>
-
-    .loader {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      display: grid;
-      place-content: center;
-      justify-items: center;
-      gap: 22px;
-      padding: 24px;
-      text-align: center;
-      color: #212529;
-      background: #fcfcfc;
-      font-family: "Minecraft", "Pixelify Sans", "Segoe UI", system-ui, sans-serif;
-      transition: opacity 0.35s, visibility 0.35s;
-    }
-
-    :root[data-theme="dark"] .loader {
-      color: #f1f2f3;
-      background: #151618;
-    }
-
-    .loader.is-hidden {
-      visibility: hidden;
-      opacity: 0;
-    }
-
-    .loader-mark {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: 96px;
-      height: 96px;
-    }
-
-
-    .loader-logo {
-      width: 84px;
-      height: 84px;
-      object-fit: contain;
-      filter: drop-shadow(0 8px 20px rgba(255, 176, 32, 0.45));
-      animation: loader-spin 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-    }
-
-    .loader.no-logo .loader-logo {
-      display: none;
-    }
-
-    @keyframes loader-spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    .loader-brand {
-      font-family: "Minecraft", "Pixelify Sans", "Segoe UI", system-ui, sans-serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-    }
-
-    .loader-brand span:last-child {
-      opacity: 0.5;
-    }
-
-    .loader-text {
-      min-height: 1.2em;
-      margin: 0;
-      font-size: 0.85rem;
-      opacity: 0.65;
-    }
-
-    .loader:not(.has-error) .loader-text {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-
-    .loader.has-error .loader-mark {
-      display: none;
-    }
-
-    .loader-retry {
-      padding: 11px 24px;
-      font: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #1f1500;
-      cursor: pointer;
-      background: #ffb703;
-      border: 1px solid #d98200;
-      border-radius: 4px;
-    }
-
-    .loader-hint {
-      max-width: 420px;
-      margin: 0;
-      font-size: 0.8rem;
-      opacity: 0.55;
-    }
-
-    body.is-loading {
-      overflow: hidden;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .loader-logo {
-        animation-duration: 4s;
-      }
-    }
-  </style>
-
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/contributors.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="P1u87IMeJi1VSChB75rFF7ZxoOtfo-86W7kAqHWEe-c">
+<title>CurseStone: a native server for Minecraft: Pocket Edition</title>
+<meta name="description" content="CurseStone is a modern, native, open source server for Minecraft: Pocket Edition. Lua and native plugins, vanilla-style worlds and full documentation.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/">
+<meta property="og:title" content="CurseStone: a native server for Minecraft: Pocket Edition">
+<meta property="og:description" content="CurseStone is a modern, native, open source server for Minecraft: Pocket Edition. Lua and native plugins, vanilla-style worlds and full documentation.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=1e915c7259">
 </head>
-<body class="is-loading">
-  <div id="loader" class="loader" role="status" aria-live="polite" data-state="loading">
-    <div class="loader-mark">
-      <img class="loader-logo" src="https://raw.githubusercontent.com/CurseStoneORG/CurseStone/stable/logo.svg" alt="" width="84" height="84"
-           onerror="this.closest('.loader').classList.add('no-logo')">
-    </div>
-    <div class="loader-brand"><span>Curse</span><span>Stone</span></div>
-    <p id="loader-text" class="loader-text"></p>
-  </div>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="index.html" aria-label="CurseStone home"><img class="" src="assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="docs/index.html">Docs</a><a href="releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<main class="home">
+<div class="hero">
+<div class="hero-text">
+<h1>CurseStone</h1>
+<p class="lead">A modern, native server for Minecraft: Pocket Edition. Fast to start, faithful to the game, yours to customize.</p>
+<ul class="badges">
+<li>license <b>LGPL-3.0-or-later</b></li>
+<li>platforms <b>Linux, Android, Windows</b></li>
+<li id="downloads" hidden>downloads <b></b></li>
+</ul>
+<div class="buttons">
+<a class="button primary" id="download" href="https://github.com/CurseStoneORG/CurseStone/releases/latest">Download</a>
+<a class="button" href="docs/index.html">Read the docs</a>
+<a class="button" href="https://github.com/CurseStoneORG/CurseStone">GitHub</a>
+<a class="button" href="releases/index.html">Releases</a>
+<a class="button" href="https://discord.gg/h6TXynYC8p">Discord</a>
+</div>
+</div>
+<img class="hero-logo" src="assets/logo.svg" alt="CurseStone">
+</div>
 
-  <nav id="sidebar" class="sidebar"></nav>
-  <div id="nav-scrim" class="nav-scrim"></div>
+<section>
+<h2>What CurseStone is</h2>
+<p>CurseStone is server software for Minecraft: Pocket Edition, inspired by <a href="https://github.com/pmmp/PocketMine-MP">PocketMine-MP</a> and its approach to a customizable multiplayer server. It is an independent project with its own architecture and implementation.</p>
+<p>It is a single native program: no runtime to install and nothing to set up before you play. The core is written in C++20 and targets Minecraft: Pocket Edition.</p>
+</section>
 
-  <div class="content-wrap">
-    <header class="mobile-bar">
-      <button class="icon-btn" id="menu-toggle" type="button" aria-controls="sidebar">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-      <a href="#introduccion" class="mobile-brand">
-        <img class="logo" src="https://raw.githubusercontent.com/CurseStoneORG/CurseStone/stable/logo.svg" alt="" width="28" height="28" onerror="this.hidden=true">
-        <span><span class="tone-a">Curse</span><span class="tone-b">Stone</span></span>
-      </a>
-    </header>
+<section>
+<h2>What you can do with it</h2>
+<ul class="features">
+<li><h3>Run it anywhere</h3><p>Builds for Linux x86-64 and ARM64, Android through Termux, and Windows. It runs on hosting panels such as Pterodactyl.</p></li>
+<li><h3>Start without setup</h3><p>A first-run wizard writes the configuration. An incomplete <code>server.properties</code> is completed with the missing options.</p></li>
+<li><h3>Recover from crashes</h3><p>The launcher restarts the server after a crash. Crash dumps carry a symbolized backtrace.</p></li>
+<li><h3>Write Lua plugins</h3><p>Lua 5.4 plugins with a manifest, sandboxed by default with instruction and time limits.</p></li>
+<li><h3>Write native plugins</h3><p>C++ plugins built with the portable SDK: one command, no CMake.</p></li>
+<li><h3>Generate vanilla-style worlds</h3><p>A port of the MCPE 1.0.0 overworld generator with biomes, rivers, mesas and villages, plus a Nether with portals.</p></li>
+<li><h3>Run several worlds</h3><p>Worlds load, unload and tick independently, and plugins move players between them.</p></li>
+<li><h3>Pick a world format</h3><p>Anvil by default, or LevelDB, set in <code>cursestone.yml</code>.</p></li>
+<li><h3>Diagnose problems</h3><p><code>/status</code> for a quick look, <code>/workbench</code> for TPS, tick timing, packet logs and RakNet counters.</p></li>
+<li><h3>Limit abuse</h3><p>Per-source packet budgets, handshake limits and pacing of repeat offenders.</p></li>
+</ul>
+</section>
 
-    <div class="content">
-      <div id="breadcrumbs"></div>
-      <main id="page">
-        <!-- Contenido SEO de respaldo: main.js lo reemplaza por completo (page.innerHTML = ...). -->
-        <article data-seo-fallback>
-          <h1>CurseStone: servidor de código abierto para Minecraft PE 0.15.x</h1>
-          <p>
-            CurseStone es un software de servidor de código abierto para Minecraft: Pocket Edition 0.15.x
-            (protocolo 84), escrito íntegramente en C++20 y enfocado en el alto rendimiento.
-          </p>
-          <p>
-            Es una opción para ejecutar un servidor MCPE pequeño que puedes leer, compilar y modificar,
-            con documentación y desarrollo abiertos en GitHub.
-          </p>
+<section>
+<h2>Start in a minute</h2>
+<p>Download the archive for your platform from the <a href="https://github.com/CurseStoneORG/CurseStone/releases">releases page</a>, extract it and run the launcher:</p>
+<pre tabindex="0"><code>unzip CurseStone-&lt;version&gt;-linux-x86_64.zip -d cursestone
+cd cursestone
+./start.sh</code></pre>
+<p>The first start runs a setup wizard in the console and writes <code>server.properties</code> and <code>cursestone.yml</code>. Then add the server in your client, on port <code>19132</code> by default.</p>
+</section>
 
-          <h2>Características principales</h2>
-          <ul>
-            <li><strong>Plugins en Lua:</strong> Lua 5.4 integrado en el binario, sin instalar nada más.</li>
-            <li><strong>Dos formatos de mundo:</strong> anvil (por defecto) y leveldb.</li>
-            <li><strong>Generación de terreno:</strong> biomas, ruido y populators incluidos.</li>
-            <li><strong>Diagnósticos integrados:</strong> profiler en tiempo de ejecución y volcados de fallos.</li>
-            <li><strong>Multiplataforma:</strong> Linux, macOS, Windows y Android (Termux).</li>
-          </ul>
+<section>
+<h2>Next</h2>
+<ul>
+<li><a href="docs/index.html">Install and run CurseStone</a></li>
+<li><a href="docs/server/configuration.html">Every setting in server.properties and cursestone.yml</a></li>
+<li><a href="docs/plugin/index.html">Write a plugin</a></li>
+<li><a href="docs/project/contributing.html">Contribute</a></li>
+</ul>
+</section>
 
-          <h2>Documentación</h2>
-          <p>
-            CurseStone cuenta con dos documentaciones: una
-            <a href="https://cursestoneorg.github.io/docs/">guía inicial</a>
-            y la <a href="https://cursestoneorg.github.io/doxygen-docs/">documentación completa del software</a>.
-          </p>
-
-          <h2>Desarrollo y comunidad</h2>
-          <p>
-            El código fuente está en el <a href="https://github.com/CurseStoneORG/CurseStone">repositorio de GitHub</a>
-            (rama <code>stable</code>). Puedes abrir issues, enviar pull requests y unirte a la comunidad en
-            <a href="https://discord.gg/h6TXynYC8p">Discord</a> o seguir el proyecto en
-            <a href="https://youtube.com/@CurseStoneTeam">YouTube</a>.
-          </p>
-
-          <nav aria-label="Secciones del sitio">
-            <ul>
-              <li><a href="#introduccion">Introducción</a></li>
-              <li><a href="#contribuidores">Contribuidores</a></li>
-              <li><a href="#redes">Redes del proyecto</a></li>
-              <li><a href="#repositorio">Repositorio</a></li>
-              <li><a href="/releases/">Releases</a></li>
-              <li><a href="#documentacion">Documentación</a></li>
-              <li><a href="#web-antigua">Web antigua</a></li>
-            </ul>
-          </nav>
-        </article>
-      </main>
-      <div id="pager"></div>
-      <footer id="footer"></footer>
-    </div>
-  </div>
-
-  <noscript>
-    <style>
-      .loader {
-        display: none;
-      }
-
-      body.is-loading {
-        overflow: auto;
-      }
-    </style>
-  </noscript>
-
-  <script src="js/loader-guard.js"></script>
-  <script type="module" src="js/main.js"></script>
+<section>
+<h2>Links</h2>
+<ul>
+<li><a href="releases/index.html">All releases</a></li>
+<li><a href="https://github.com/CurseStoneORG">GitHub organization</a></li>
+<li><a href="https://youtube.com/@CurseStoneTeam">YouTube</a></li>
+</ul>
+</section>
+</main>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+<script src="assets/download.js?v=2f2b26e7ef"></script>
 </body>
 </html>

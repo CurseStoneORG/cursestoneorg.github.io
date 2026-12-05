@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration - CurseStone docs</title>
+<meta name="description" content="CurseStone reads two files from its data folder: server.properties for the basic settings and cursestone.yml for the advanced ones. Both are created on the...">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/server/configuration">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/server/configuration">
+<meta property="og:title" content="Configuration - CurseStone docs">
+<meta property="og:description" content="CurseStone reads two files from its data folder: server.properties for the basic settings and cursestone.yml for the advanced ones. Both are created on the...">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=1e915c7259">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>Configuration</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html" aria-current="page">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html" aria-current="page">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Server</p><h1>Configuration</h1>
+
+<p>CurseStone reads two files from its data folder: <code>server.properties</code> for the basic settings and <code>cursestone.yml</code> for the advanced ones. Both are created on the first start, and a missing option is filled in with its default.</p>
+<h2 id="server-properties">server.properties</h2>
+<div class="table"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>motd</code></td><td><code>CurseStone Server</code></td><td>Server name shown in the client list. <code>settings.motd</code> in <code>cursestone.yml</code> overrides it when set.</td></tr><tr><td><code>server-ip</code></td><td><code>0.0.0.0</code></td><td>Address to listen on.</td></tr><tr><td><code>server-port</code></td><td><code>19132</code></td><td>Port to listen on.</td></tr><tr><td><code>max-players</code></td><td><code>20</code></td><td>Maximum number of players.</td></tr><tr><td><code>gamemode</code></td><td><code>0</code></td><td>Default game mode.</td></tr><tr><td><code>difficulty</code></td><td><code>1</code></td><td>Difficulty.</td></tr><tr><td><code>white-list</code></td><td><code>false</code></td><td>Only listed players can join.</td></tr><tr><td><code>online-mode</code></td><td><code>false</code></td><td>Authentication mode.</td></tr><tr><td><code>view-distance</code></td><td><code>8</code></td><td>Render distance in chunks.</td></tr><tr><td><code>max-mobs</code></td><td><code>1000000</code></td><td>Ceiling of the mob record map. Records exist only for chunks that players have loaded, so this bounds worst-case memory at about 200 bytes per record, not tick cost.</td></tr><tr><td><code>world-name</code></td><td><code>world</code></td><td>Name of the default world.</td></tr><tr><td><code>world-seed</code></td><td>empty</td><td>World seed. Empty or <code>0</code> selects a random seed.</td></tr></tbody></table></div>
+<h2 id="cursestone-yml">cursestone.yml</h2>
+<h3 id="settings">settings</h3>
+<div class="table"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>motd</code></td><td>placeholder</td><td>Server name shown in the client list. Replace the placeholder with your own name.</td></tr><tr><td><code>async-workers</code></td><td><code>8</code></td><td>Threads of the async task pool, shared by chunk generation, encoding, compression and saves. <code>0</code> uses one thread per CPU core, which suits phones and small panels.</td></tr><tr><td><code>autosave-ticks</code></td><td><code>6000</code></td><td>Ticks between automatic saves. 6000 ticks are five minutes at 20 TPS.</td></tr><tr><td><code>debug-mode</code></td><td><code>false</code></td><td>Shows all debug output in the console: packet traces, RakNet diagnostics, hexdumps and verbose gameplay traces.</td></tr><tr><td><code>plugin-packet-hooks</code></td><td><code>false</code></td><td>Lets plugins arm the optional packet receive and send hooks. Each plugin must also opt in at runtime. Keep it off unless you trust every plugin.</td></tr><tr><td><code>console-color</code></td><td><code>auto</code></td><td><code>auto</code> colors the console when stdout is a terminal, <code>always</code> forces ANSI colors, <code>never</code> writes plain text.</td></tr><tr><td><code>plugin-instruction-limit</code></td><td><code>1000000</code></td><td>Lua instructions per call. <code>0</code> is unlimited.</td></tr><tr><td><code>plugin-time-limit-ms</code></td><td><code>100</code></td><td>Milliseconds per call. <code>0</code> is unlimited.</td></tr><tr><td><code>plugin-max-errors</code></td><td><code>10</code></td><td>Consecutive errors before a plugin is disabled. <code>0</code> never disables it.</td></tr></tbody></table></div>
+<h3 id="gameplay">gameplay</h3>
+<div class="table"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>keep-inventory</code></td><td><code>false</code></td><td>Players keep their items when they die.</td></tr><tr><td><code>bed-spawn</code></td><td><code>true</code></td><td>Sleeping in a bed, or tapping it, sets the respawn point. Breaking that bed restores the world spawn.</td></tr></tbody></table></div>
+<h3 id="world">world</h3>
+<div class="table"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>format</code></td><td><code>anvil</code></td><td>World storage format: <code>anvil</code> or <code>leveldb</code>.</td></tr><tr><td><code>generator</code></td><td><code>normal</code></td><td>World generator: <code>normal</code>, <code>flat</code>, <code>nether</code> or <code>void</code>.</td></tr><tr><td><code>spawn-pregen-radius</code></td><td><code>-1</code></td><td>Pre-generation of the spawn area at boot. <code>-1</code> follows <code>view-distance</code>, <code>0</code> disables it, and <code>1</code> to <code>16</code> is a fixed radius in chunks.</td></tr></tbody></table></div>
+<h3 id="memory">memory</h3>
+<div class="table"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>max-mb</code></td><td><code>512</code></td><td>Memory budget of the garbage collector, in MB.</td></tr><tr><td><code>gc-interval-ticks</code></td><td><code>200</code></td><td>Ticks between collections. 200 ticks are ten seconds at 20 TPS.</td></tr></tbody></table></div>
+<h3 id="traffic">traffic</h3>
+<p>These options limit abusive network sources.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>pacing</code></td><td><code>true</code></td><td>Drops datagrams from sources over their budgets and paces repeat offenders.</td></tr><tr><td><code>max-packets-per-tick</code></td><td><code>250</code></td><td>Datagrams per source per tick. <code>0</code> turns the limit off.</td></tr><tr><td><code>max-pings-per-sec</code></td><td><code>30</code></td><td>List pings per source per second.</td></tr><tr><td><code>max-handshakes-per-sec</code></td><td><code>25</code></td><td>Handshake requests per source per second.</td></tr><tr><td><code>max-new-sessions-per-sec</code></td><td><code>6</code></td><td>New sessions per source per second.</td></tr><tr><td><code>max-sessions-per-ip</code></td><td><code>4</code></td><td>Concurrent sessions from one source address.</td></tr><tr><td><code>strikes-before-pacing</code></td><td><code>1</code></td><td>Budget overflows before pacing starts.</td></tr><tr><td><code>pacing-hold-ms</code></td><td><code>3000</code></td><td>First hold. It doubles for every repeat offense.</td></tr><tr><td><code>pacing-hold-max-ms</code></td><td><code>60000</code></td><td>Ceiling of the escalation.</td></tr><tr><td><code>pacing-expire-ms</code></td><td><code>30000</code></td><td>Lifetime of an idle tracking entry.</td></tr></tbody></table></div>
+<div class="pager"><a class="prev" href="../server/first-start.html"><span>Previous</span>First start</a><a class="next" href="../server/commands.html"><span>Next</span>Commands</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

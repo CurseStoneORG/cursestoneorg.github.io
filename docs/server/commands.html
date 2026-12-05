@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commands - CurseStone docs</title>
+<meta name="description" content="Commands run from the console or from a player in game. Most of them need a permission node named cursestone.command.&lt;name&gt;, which operators have by...">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/server/commands">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/server/commands">
+<meta property="og:title" content="Commands - CurseStone docs">
+<meta property="og:description" content="Commands run from the console or from a player in game. Most of them need a permission node named cursestone.command.&lt;name&gt;, which operators have by...">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=1e915c7259">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>Commands</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html" aria-current="page">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html" aria-current="page">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Server</p><h1>Commands</h1>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#built-in-commands">Built-in commands</a></li><li><a href="#aliases">Aliases</a></li><li><a href="#worlds">Worlds</a></li><li><a href="#plugin-commands">Plugin commands</a></li></ul></nav>
+<p>Commands run from the console or from a player in game. Most of them need a permission node named <code>cursestone.command.&lt;name&gt;</code>, which operators have by default. <code>/help</code>, <code>/list</code> and <code>/version</code> need none.</p>
+<h2 id="built-in-commands">Built-in commands</h2>
+<div class="table"><table><thead><tr><th>Command</th><th>Description</th></tr></thead><tbody><tr><td><code>/help</code></td><td>Show the commands available to you.</td></tr><tr><td><code>/version</code></td><td>Show server version information.</td></tr><tr><td><code>/list</code></td><td>List online players.</td></tr><tr><td><code>/status</code></td><td>Show server RAM, TPS, players, plugins and world tick time.</td></tr><tr><td><code>/plugins [reload]</code></td><td>List loaded plugins. For operators only.</td></tr><tr><td><code>/workbench</code></td><td>Server diagnostics: <code>start</code>, <code>stop</code>, <code>status</code> and <code>report</code>. See <a href="../server/diagnostics.html">Diagnostics</a>.</td></tr><tr><td><code>/save</code></td><td>Save the worlds.</td></tr><tr><td><code>/stop</code></td><td>Stop the server.</td></tr><tr><td><code>/say &lt;message&gt;</code></td><td>Broadcast a message.</td></tr><tr><td><code>/op &lt;player&gt;</code></td><td>Grant operator rights.</td></tr><tr><td><code>/deop &lt;player&gt;</code></td><td>Revoke operator rights.</td></tr><tr><td><code>/kick &lt;player&gt; [reason]</code></td><td>Kick a player.</td></tr><tr><td><code>/kill &lt;player&gt;</code></td><td>Kill a player.</td></tr><tr><td><code>/gamemode &lt;0|1|2&gt; [player]</code></td><td>Set the game mode.</td></tr><tr><td><code>/teleport &lt;x&gt; &lt;y&gt; &lt;z&gt;</code></td><td>Teleport the player.</td></tr><tr><td><code>/give</code></td><td>Give items to a player.</td></tr><tr><td><code>/effect</code></td><td>Add or remove potion effects. The effect is an id or a name.</td></tr><tr><td><code>/time &lt;set|add|get&gt; [value]</code></td><td>Set, advance or read the time.</td></tr><tr><td><code>/weather</code></td><td>Set the weather.</td></tr></tbody></table></div>
+<p>Run a command without arguments to see its exact usage.</p>
+<h2 id="aliases">Aliases</h2>
+<div class="table"><table><thead><tr><th>Alias</th><th>Command</th></tr></thead><tbody><tr><td><code>/?</code></td><td><code>/help</code></td></tr><tr><td><code>/ver</code>, <code>/about</code></td><td><code>/version</code></td></tr><tr><td><code>/pl</code></td><td><code>/plugins</code></td></tr><tr><td><code>/tp</code></td><td><code>/teleport</code></td></tr><tr><td><code>/gm</code></td><td><code>/gamemode</code></td></tr></tbody></table></div>
+<h2 id="worlds">Worlds</h2>
+<p>There is no built-in <code>/worlds</code> command. Loading, unloading and moving between worlds belong to plugins, which can tailor the flow with selection menus, permissions or warps. See <a href="../server/worlds.html">Worlds</a>.</p>
+<h2 id="plugin-commands">Plugin commands</h2>
+<p>Plugins add their own commands and aliases, and they appear in <code>/help</code>. See <a href="../lua/index.html">Lua plugins</a>.</p>
+<div class="pager"><a class="prev" href="../server/configuration.html"><span>Previous</span>Configuration</a><a class="next" href="../server/worlds.html"><span>Next</span>Worlds</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

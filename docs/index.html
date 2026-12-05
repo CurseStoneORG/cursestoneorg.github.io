@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation - CurseStone docs</title>
+<meta name="description" content="CurseStone is server software for Minecraft: Pocket Edition. It is a single native program: there is no runtime to install and nothing to set up before you...">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/">
+<meta property="og:title" content="Installation - CurseStone docs">
+<meta property="og:description" content="CurseStone is server software for Minecraft: Pocket Edition. It is a single native program: there is no runtime to install and nothing to set up before you...">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=1e915c7259">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../index.html" aria-label="CurseStone home"><img class="" src="../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../docs/index.html" aria-current="page">Docs</a><a href="../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>Installation</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="index.html" aria-current="page">Installation</a></li><li><a href="server/first-start.html">First start</a></li><li><a href="server/configuration.html">Configuration</a></li><li><a href="server/commands.html">Commands</a></li><li><a href="server/worlds.html">Worlds</a></li><li><a href="server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="plugin/index.html">Overview</a></li><li><a href="lua/index.html">Lua plugins</a></li><li><a href="native/index.html">Native plugins</a></li><li><a href="plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="project/architecture.html">Architecture</a></li><li><a href="project/contributing.html">Contributing</a></li><li><a href="project/changelog.html">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="index.html" aria-current="page">Installation</a></li><li><a href="server/first-start.html">First start</a></li><li><a href="server/configuration.html">Configuration</a></li><li><a href="server/commands.html">Commands</a></li><li><a href="server/worlds.html">Worlds</a></li><li><a href="server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="plugin/index.html">Overview</a></li><li><a href="lua/index.html">Lua plugins</a></li><li><a href="native/index.html">Native plugins</a></li><li><a href="plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="project/architecture.html">Architecture</a></li><li><a href="project/contributing.html">Contributing</a></li><li><a href="project/changelog.html">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Server</p><h1>Installation</h1>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#download-a-release">Download a release</a></li><li><a href="#run-the-server">Run the server</a></li><li><a href="#build-from-source">Build from source</a></li></ul></nav>
+<p>CurseStone is server software for Minecraft: Pocket Edition. It is a single native program: there is no runtime to install and nothing to set up before you play.</p>
+<h2 id="download-a-release">Download a release</h2>
+<p>Each <a href="https://github.com/CurseStoneORG/CurseStone/releases">release</a> ships one ZIP archive per platform:</p>
+<div class="table"><table><thead><tr><th>Platform</th><th>Archive</th></tr></thead><tbody><tr><td>Linux x86-64</td><td><code>CurseStone-&lt;version&gt;-linux-x86_64.zip</code></td></tr><tr><td>Linux ARM64</td><td><code>CurseStone-&lt;version&gt;-linux-arm64.zip</code></td></tr><tr><td>Android ARM64 (Termux)</td><td><code>CurseStone-&lt;version&gt;-android-arm64.zip</code></td></tr><tr><td>Windows x86-64</td><td><code>CurseStone-&lt;version&gt;-windows-x86_64.zip</code></td></tr></tbody></table></div>
+<p>Extract the archive into an empty folder. It holds the executable and a launcher script: <code>start.sh</code> on Linux and Android, <code>start.bat</code> on Windows. The Windows archive also carries a <code>.pdb</code> file with debug symbols.</p>
+<h2 id="run-the-server">Run the server</h2>
+<p>On Linux and in Termux:</p>
+<pre tabindex="0"><code>./start.sh</code></pre>
+<p>On Windows, run <code>start.bat</code>.</p>
+<p>The launcher makes the binary executable if needed and starts it. When the server exits with an error, it starts it again after five seconds; press <code>Ctrl+C</code> during that wait to cancel. A clean exit, such as the <code>stop</code> command, ends the launcher.</p>
+<h2 id="build-from-source">Build from source</h2>
+<p>You need CMake 3.20 or newer, a C++20 compiler (GCC 12 or newer, Clang or MSVC) and zlib. Lua 5.4 is bundled in <code>third_party/lua</code>.</p>
+<pre tabindex="0"><code>git clone https://github.com/CurseStoneORG/CurseStone.git
+cd CurseStone
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+./build/CurseStone</code></pre>
+<p><code>CMakePresets.json</code> defines the presets <code>linux-debug</code>, <code>linux-release</code> and <code>android-arm64</code>. Without CMake, <code>./build_local.sh</code> compiles the same sources with the same flags.</p>
+<aside class="note">The project version in <code>CMakeLists.txt</code> can be ahead of the latest release. Release archives are the supported way to run a stable build.</aside>
+<div class="pager"><a class="next" href="server/first-start.html"><span>Next</span>First start</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

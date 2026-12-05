@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worlds - CurseStone docs</title>
+<meta name="description" content="CurseStone loads, saves and ticks worlds on its own. This page covers how worlds are generated and stored, and how several of them run at once.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/server/worlds">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/server/worlds">
+<meta property="og:title" content="Worlds - CurseStone docs">
+<meta property="og:description" content="CurseStone loads, saves and ticks worlds on its own. This page covers how worlds are generated and stored, and how several of them run at once.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=1e915c7259">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>Worlds</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html" aria-current="page">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html" aria-current="page">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Server</p><h1>Worlds</h1>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#storage-format">Storage format</a></li><li><a href="#generators">Generators</a></li><li><a href="#the-nether">The Nether</a></li><li><a href="#several-worlds">Several worlds</a></li><li><a href="#saving">Saving</a></li><li><a href="#known-limitations">Known limitations</a></li></ul></nav>
+<p>CurseStone loads, saves and ticks worlds on its own. This page covers how worlds are generated and stored, and how several of them run at once.</p>
+<h2 id="storage-format">Storage format</h2>
+<p>The format is set by <code>world.format</code> in <code>cursestone.yml</code>:</p>
+<ul><li><code>anvil</code> is the default.</li><li><code>leveldb</code> stores the world in a LevelDB database.</li></ul>
+<h2 id="generators">Generators</h2>
+<p><code>world.generator</code> selects the generator for the default world: <code>normal</code>, <code>flat</code>, <code>nether</code> or <code>void</code>. The setup wizard asks for it as the world type.</p>
+<p>The <code>normal</code> generator is a port of the vanilla MCPE 1.0.0 overworld generator. It produces biomes with a sturdy layout, natural relief, rivers that carve their own beds and valleys, mesa surfaces with hardened clay bands, caves, lakes, several tree types, villages and desert temples. Terrain is sampled in world block coordinates so it matches across chunk borders.</p>
+<p>Liquids follow the vanilla 1.0.0 flow engine: generated water and lava are saved settled, and saved still liquids wake up when their chunk loads.</p>
+<p><code>world.spawn-pregen-radius</code> controls how much of the spawn area is generated at boot.</p>
+<h2 id="the-nether">The Nether</h2>
+<p>The Nether has its own generator, portals, portal linking and coordinate conversion, so players can travel between the Overworld and the Nether.</p>
+<h2 id="several-worlds">Several worlds</h2>
+<p>Worlds are loaded and unloaded at runtime and tick independently. Plugins manage them through <code>server.loadWorld</code>, <code>server.unloadWorld</code> and <code>server.worlds</code> of the Lua API.</p>
+<h2 id="saving">Saving</h2>
+<p>Worlds are saved every <code>settings.autosave-ticks</code> ticks and whenever you run <code>/save</code>. Chunk generation, encoding, compression and saves share the async worker pool, see <code>settings.async-workers</code> in <a href="../server/configuration.html">Configuration</a>.</p>
+<h2 id="known-limitations">Known limitations</h2>
+<p>These apply to v1.0.3:</p>
+<ul><li>Furnace generation is disabled in the vanilla generator while a crash on touching a naturally generated furnace is investigated.</li><li>Generated structures do not contain chests yet.</li><li>CurseStone does not implement every vanilla mechanic.</li></ul>
+<div class="pager"><a class="prev" href="../server/commands.html"><span>Previous</span>Commands</a><a class="next" href="../server/diagnostics.html"><span>Next</span>Diagnostics</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

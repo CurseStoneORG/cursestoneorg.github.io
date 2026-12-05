@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog - CurseStone docs</title>
+<meta name="description" content="A summary of the beta releases. The complete notes, in English and Spanish, are in the changelogs folder of the repository.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/project/changelog">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/project/changelog">
+<meta property="og:title" content="Changelog - CurseStone docs">
+<meta property="og:description" content="A summary of the beta releases. The complete notes, in English and Spanish, are in the changelogs folder of the repository.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=1e915c7259">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>Changelog</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html" aria-current="page">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html" aria-current="page">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Project</p><h1>Changelog</h1>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#v1-0-3">v1.0.3</a></li><li><a href="#v1-0-2">v1.0.2</a></li><li><a href="#v1-0-1">v1.0.1</a></li></ul></nav>
+<p>A summary of the beta releases. The complete notes, in English and Spanish, are in the <a href="https://github.com/CurseStoneORG/CurseStone/tree/HEAD/changelogs">changelogs folder</a> of the repository.</p>
+<h2 id="v1-0-3">v1.0.3</h2>
+<ul><li>Ported the vanilla MCPE 1.0.0 overworld generator, with rivers, mesa surfaces and vanilla plant rules.</li><li>Vanilla double chests with 54 slots and synchronized viewers.</li><li>Linux ARM64 builds and release archives.</li><li>A configurable server list name in <code>cursestone.yml</code>.</li><li>A client-lost report for sessions that die without a clean disconnect.</li><li><code>cursestone-bot</code>, a test client for login, chunk streaming, containers and furnaces.</li><li>Mining is vanilla: drops depend on the tool and break speed is verified on the server.</li><li>The first-party C layer moved to native C++, and chunk streaming, light updates and chat broadcasting got cheaper.</li><li>Incomplete <code>server.properties</code> files are completed with the missing options.</li><li>Fixed a RakLib session use-after-free, furnace interaction, chest lid animations, time synchronization and creative combat issues.</li></ul>
+<h2 id="v1-0-2">v1.0.2</h2>
+<ul><li>Windows x86-64 support and platform-specific release archives.</li><li>Nether portals, portal linking and travel between the Overworld and the Nether.</li><li>Multiworld management with independent world ticking, loading, unloading and autosaving.</li><li>Beds with sleeping and spawn points.</li><li>Hunger and food mechanics, drinkable and splash potions, and 23 status effects.</li></ul>
+<h2 id="v1-0-1">v1.0.1</h2>
+<ul><li>The Lua 5.4 plugin system with manifests, runtime bindings, built-in YAML and JSON parsers and the <code>/plugins</code> command.</li><li>Plugin permission nodes and dynamic <code>/help</code>.</li><li>New biomes, cave generation, lakes, tree types, villages and desert temples.</li><li>Hunger, health synchronization and respawn handling.</li><li>Persistent chest contents and block entities, improved crash diagnostics and <code>build_local.sh</code>.</li></ul>
+<div class="pager"><a class="prev" href="../project/contributing.html"><span>Previous</span>Contributing</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

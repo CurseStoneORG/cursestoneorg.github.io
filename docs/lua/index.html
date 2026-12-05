@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lua plugins - CurseStone docs</title>
+<meta name="description" content="A Lua plugin is a folder inside plugins/ with a plugin.yml manifest and a Lua entry script.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/lua/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/lua/">
+<meta property="og:title" content="Lua plugins - CurseStone docs">
+<meta property="og:description" content="A Lua plugin is a folder inside plugins/ with a plugin.yml manifest and a Lua entry script.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=1e915c7259">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>Lua plugins</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html" aria-current="page">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html" aria-current="page">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Plugins</p><h1>Lua plugins</h1>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#layout">Layout</a></li><li><a href="#plugin-yml">plugin.yml</a></li><li><a href="#entry-script">Entry script</a></li><li><a href="#the-api">The API</a></li><li><a href="#sandbox">Sandbox</a></li></ul></nav>
+<p>A Lua plugin is a folder inside <code>plugins/</code> with a <code>plugin.yml</code> manifest and a Lua entry script.</p>
+<h2 id="layout">Layout</h2>
+<pre tabindex="0"><code>plugins/
+  HelloPlugin/
+    plugin.yml
+    src/
+      main.lua</code></pre>
+<p>The entry script must live in <code>src/</code>. When the manifest has no <code>main</code> key, the server loads <code>src/main.lua</code>. A folder with a <code>main.lua</code> but no <code>plugin.yml</code> is not loaded: the manifest is the only accepted entry point.</p>
+<h2 id="plugin-yml">plugin.yml</h2>
+<pre tabindex="0"><code>name: HelloPlugin
+version: 1.0.0
+author: You</code></pre>
+<div class="table"><table><thead><tr><th>Key</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td>Plugin name. Defaults to the folder name.</td></tr><tr><td><code>main</code></td><td>Entry script, a relative path inside <code>src/</code>. Defaults to <code>src/main.lua</code>.</td></tr><tr><td><code>version</code></td><td>Plugin version.</td></tr><tr><td><code>author</code></td><td>Plugin author.</td></tr><tr><td><code>api</code></td><td>API version the plugin targets. Defaults to the server API version.</td></tr><tr><td><code>depend</code></td><td>Plugins that must be present. A single name or a list.</td></tr><tr><td><code>softdepend</code></td><td>Plugins that are optional. They only affect load order when present.</td></tr><tr><td><code>loadBefore</code></td><td>Plugins that should load after this one.</td></tr><tr><td><code>trusted</code></td><td><code>true</code> runs the plugin without the sandbox. Defaults to <code>false</code>.</td></tr></tbody></table></div>
+<h2 id="entry-script">Entry script</h2>
+<p>The entry script returns a table. The server calls <code>onEnable</code> when the plugin is enabled and <code>onDisable</code> when it is disabled.</p>
+<pre tabindex="0"><code>local M = {}
+
+function M.onEnable()
+    log.info("HelloPlugin enabled")
+end
+
+function M.onDisable()
+    log.info("HelloPlugin disabled")
+end
+
+return M</code></pre>
+<p>Global functions named <code>onEnable</code> and <code>onDisable</code> are used when the returned table does not define them.</p>
+<h2 id="the-api">The API</h2>
+<p>The API is exposed as global tables. A call uses a dot, for example <code>log.info("message")</code>.</p>
+<div class="table"><table><thead><tr><th>Global</th><th>Functions</th></tr></thead><tbody><tr><td><code>log</code></td><td><code>info</code>, <code>warn</code>, <code>error</code></td></tr><tr><td><code>server</code></td><td><code>broadcast</code>, <code>players</code>, <code>getPlayer</code>, <code>worlds</code>, <code>getWorld</code>, <code>defaultWorld</code>, <code>loadWorld</code>, <code>unloadWorld</code>, <code>isWorldLoaded</code></td></tr><tr><td><code>player</code></td><td><code>message</code>, <code>tip</code>, <code>popup</code>, <code>kick</code>, <code>teleport</code>, <code>teleportWorld</code>, <code>getWorld</code>, <code>isOp</code>, <code>getHealth</code>, <code>setHealth</code>, <code>setPermission</code>, <code>hasPermission</code>, <code>giveItem</code>, <code>getHeldItem</code>, <code>setNameTag</code>, <code>getNameTag</code>, <code>setDisplayName</code>, <code>getDisplayName</code>, <code>getPosition</code>, <code>getRotation</code>, <code>setRotation</code>, <code>setMotion</code>, <code>playSound</code>, <code>kill</code></td></tr><tr><td><code>scheduler</code></td><td><code>later</code>, <code>every</code>, <code>cancel</code></td></tr><tr><td><code>events</code></td><td><code>on</code>, <code>fire</code></td></tr><tr><td><code>commands</code></td><td><code>register</code>, <code>registerAlias</code>, <code>unregisterAlias</code>, <code>reply</code></td></tr><tr><td><code>registries</code></td><td>Registration of custom entities, items and more. Trusted plugins only.</td></tr><tr><td><code>plugin</code></td><td><code>include</code>, <code>getResource</code>, <code>saveResource</code>, <code>listResources</code></td></tr><tr><td><code>data</code></td><td><code>read</code>, <code>write</code>, <code>exists</code>, <code>delete</code>, <code>list</code>, <code>loadYml</code>, <code>saveYml</code>, <code>loadJson</code>, <code>saveJson</code></td></tr><tr><td><code>sounds</code></td><td><code>list</code>, the catalog of playable sounds.</td></tr></tbody></table></div>
+<p>Every function carries a capability, either sandbox or trusted. Trusted functions are available only to plugins with <code>trusted: true</code>. The API descriptor in <code>src/plugin/api/Descriptor.h</code> is the single source of truth for the surface, and it also generates the native SDK, so both stay in sync.</p>
+<h2 id="sandbox">Sandbox</h2>
+<p>A plugin runs sandboxed by default: the <code>io</code>, <code>os</code>, <code>package</code> and <code>debug</code> libraries are closed, and the instruction, time and error limits of <a href="../plugin/index.html">Overview</a> apply. A trusted plugin has none of these restrictions. Mark a plugin as trusted only when you control its code.</p>
+<div class="pager"><a class="prev" href="../plugin/index.html"><span>Previous</span>Overview</a><a class="next" href="../native/index.html"><span>Next</span>Native plugins</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

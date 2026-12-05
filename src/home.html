@@ -1,0 +1,71 @@
+<main class="home">
+<div class="hero">
+<div class="hero-text">
+<h1>CurseStone</h1>
+<p class="lead">A modern, native server for Minecraft: Pocket Edition. Fast to start, faithful to the game, yours to customize.</p>
+<ul class="badges">
+<li>license <b>LGPL-3.0-or-later</b></li>
+<li>platforms <b>Linux, Android, Windows</b></li>
+<li id="downloads" hidden>downloads <b></b></li>
+</ul>
+<div class="buttons">
+<a class="button primary" id="download" href="https://github.com/CurseStoneORG/CurseStone/releases/latest">Download</a>
+<a class="button" href="docs/index.html">Read the docs</a>
+<a class="button" href="https://github.com/CurseStoneORG/CurseStone">GitHub</a>
+<a class="button" href="releases/index.html">Releases</a>
+{{discord}}
+</div>
+</div>
+{{logo}}
+</div>
+
+<section>
+<h2>What CurseStone is</h2>
+<p>CurseStone is server software for Minecraft: Pocket Edition, inspired by <a href="https://github.com/pmmp/PocketMine-MP">PocketMine-MP</a> and its approach to a customizable multiplayer server. It is an independent project with its own architecture and implementation.</p>
+<p>It is a single native program: no runtime to install and nothing to set up before you play. The core is written in C++20 and targets Minecraft: Pocket Edition.</p>
+</section>
+
+<section>
+<h2>What you can do with it</h2>
+<ul class="features">
+<li><h3>Run it anywhere</h3><p>Builds for Linux x86-64 and ARM64, Android through Termux, and Windows. It runs on hosting panels such as Pterodactyl.</p></li>
+<li><h3>Start without setup</h3><p>A first-run wizard writes the configuration. An incomplete <code>server.properties</code> is completed with the missing options.</p></li>
+<li><h3>Recover from crashes</h3><p>The launcher restarts the server after a crash. Crash dumps carry a symbolized backtrace.</p></li>
+<li><h3>Write Lua plugins</h3><p>Lua 5.4 plugins with a manifest, sandboxed by default with instruction and time limits.</p></li>
+<li><h3>Write native plugins</h3><p>C++ plugins built with the portable SDK: one command, no CMake.</p></li>
+<li><h3>Generate vanilla-style worlds</h3><p>A port of the MCPE 1.0.0 overworld generator with biomes, rivers, mesas and villages, plus a Nether with portals.</p></li>
+<li><h3>Run several worlds</h3><p>Worlds load, unload and tick independently, and plugins move players between them.</p></li>
+<li><h3>Pick a world format</h3><p>Anvil by default, or LevelDB, set in <code>cursestone.yml</code>.</p></li>
+<li><h3>Diagnose problems</h3><p><code>/status</code> for a quick look, <code>/workbench</code> for TPS, tick timing, packet logs and RakNet counters.</p></li>
+<li><h3>Limit abuse</h3><p>Per-source packet budgets, handshake limits and pacing of repeat offenders.</p></li>
+</ul>
+</section>
+
+<section>
+<h2>Start in a minute</h2>
+<p>Download the archive for your platform from the <a href="https://github.com/CurseStoneORG/CurseStone/releases">releases page</a>, extract it and run the launcher:</p>
+<pre tabindex="0"><code>unzip CurseStone-&lt;version&gt;-linux-x86_64.zip -d cursestone
+cd cursestone
+./start.sh</code></pre>
+<p>The first start runs a setup wizard in the console and writes <code>server.properties</code> and <code>cursestone.yml</code>. Then add the server in your client, on port <code>19132</code> by default.</p>
+</section>
+
+<section>
+<h2>Next</h2>
+<ul>
+<li><a href="docs/index.html">Install and run CurseStone</a></li>
+<li><a href="docs/server/configuration.html">Every setting in server.properties and cursestone.yml</a></li>
+<li><a href="docs/plugin/index.html">Write a plugin</a></li>
+<li><a href="docs/project/contributing.html">Contribute</a></li>
+</ul>
+</section>
+
+<section>
+<h2>Links</h2>
+<ul>
+<li><a href="releases/index.html">All releases</a></li>
+<li><a href="https://github.com/CurseStoneORG">GitHub organization</a></li>
+<li><a href="https://youtube.com/@CurseStoneTeam">YouTube</a></li>
+</ul>
+</section>
+</main>

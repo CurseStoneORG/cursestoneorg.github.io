@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contributing - CurseStone docs</title>
+<meta name="description" content="Contributions should improve the functionality, reliability, maintainability or quality of the server. Keep them focused, technically justified and...">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/project/contributing">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/project/contributing">
+<meta property="og:title" content="Contributing - CurseStone docs">
+<meta property="og:description" content="Contributions should improve the functionality, reliability, maintainability or quality of the server. Keep them focused, technically justified and...">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=1e915c7259">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>Contributing</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html" aria-current="page">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html" aria-current="page">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Project</p><h1>Contributing</h1>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#ways-to-contribute">Ways to contribute</a></li><li><a href="#set-up">Set up</a></li><li><a href="#where-things-go">Where things go</a></li><li><a href="#public-plugin-api">Public plugin API</a></li><li><a href="#protocol">Protocol</a></li><li><a href="#comments-and-documentation">Comments and documentation</a></li><li><a href="#test-your-change">Test your change</a></li><li><a href="#commits-and-pull-requests">Commits and pull requests</a></li><li><a href="#report-a-bug">Report a bug</a></li><li><a href="#license">License</a></li></ul></nav>
+<p>Contributions should improve the functionality, reliability, maintainability or quality of the server. Keep them focused, technically justified and consistent with the existing conventions. For substantial changes, discuss the approach in an issue first.</p>
+<h2 id="ways-to-contribute">Ways to contribute</h2>
+<ul><li>Report bugs with clear reproduction steps.</li><li>Fix bugs and implement missing functionality.</li><li>Improve performance, stability and resource efficiency.</li><li>Refactor when there is a clear technical benefit.</li><li>Improve existing tests and verification coverage.</li></ul>
+<h2 id="set-up">Set up</h2>
+<ol><li>Fork the repository and clone your fork.</li><li>Install CMake 3.20 or newer, a C++20 compiler (GCC 12 or newer, Clang or MSVC) and zlib.</li><li>Build in debug mode:</li></ol>
+<pre tabindex="0"><code>cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+cmake --build build --parallel
+./build/CurseStone</code></pre>
+<ol><li>Create a branch for your work, for example <code>fix/short-description</code>.</li></ol>
+<h2 id="where-things-go">Where things go</h2>
+<div class="table"><table><thead><tr><th>You are adding</th><th>Put it in</th></tr></thead><tbody><tr><td>A block</td><td><code>src/block/</code></td></tr><tr><td>An item or enchantment</td><td><code>src/item/</code></td></tr><tr><td>A block entity</td><td><code>src/tile/</code></td></tr><tr><td>A built-in command</td><td><code>src/command/defaults/</code>, then register it in <code>src/command/Defaults.cpp</code></td></tr><tr><td>A packet</td><td><code>src/network/protocol/</code></td></tr><tr><td>Terrain, biome, noise or populator logic</td><td><code>src/world/generator/</code></td></tr><tr><td>A world storage format</td><td><code>src/world/format/</code></td></tr><tr><td>An event</td><td><code>src/event/</code></td></tr><tr><td>A Lua or native plugin API surface</td><td><code>src/plugin/</code></td></tr></tbody></table></div>
+<h2 id="public-plugin-api">Public plugin API</h2>
+<p>The headers in <code>include/cursestone/</code> are the public API that native plugins compile against, and the ABI hash is computed from them and from the <code>src/</code> headers. Any header change, even a comment, moves the hash and makes plugins built with the previous SDK refuse to load with <code>E1010</code>.</p>
+<ul><li>Keep the public headers stable and backward compatible.</li><li>Do not change them to make an internal fix easier. Solve it in <code>src/*.cpp</code> first.</li><li>When a change is unavoidable, explain why an internal change is not enough, keep it minimal, preserve existing signatures, update the documentation and examples, and state the ABI implications in the commit and the pull request.</li><li>Test every change against the portable SDK builders, <code>sdk/build.sh</code> and <code>sdk/build.ps1</code>.</li></ul>
+<h2 id="protocol">Protocol</h2>
+<p>Preserve existing protocol formats and serialization unless the task requires a protocol change. Verify protocol assumptions against the current implementation, and never introduce protocol changes as a side effect of an unrelated fix.</p>
+<h2 id="comments-and-documentation">Comments and documentation</h2>
+<ul><li>Write comments and documentation in American English: concise, technically accurate and without invented behavior.</li><li>Public and protected classes, functions, enumerations and macros get Doxygen comments with <code>@brief</code>, <code>@param</code>, <code>@return</code>, <code>@note</code> and <code>@warning</code> where they apply.</li><li>Do not add debugging diaries or decorative separators.</li><li>Generate the API documentation with <code>doxygen Doxyfile</code>. The output goes to <code>build/docs/html/</code>.</li></ul>
+<h2 id="test-your-change">Test your change</h2>
+<p>Before opening a pull request, check that:</p>
+<ul><li>the project builds from a clean directory with no new warnings,</li><li>the server starts, accepts a client and shuts down cleanly with <code>/stop</code>,</li><li>the behavior you changed works in game.</li></ul>
+<p>For performance problems or disconnects, <code>/workbench start</code> followed by <code>/workbench report</code> gives you TPS, tick timing, packet logs and RakNet counters for the pull request.</p>
+<h2 id="commits-and-pull-requests">Commits and pull requests</h2>
+<ul><li>One logical change per commit. Write the subject in the imperative mood, up to about 72 characters, and use the body to explain why.</li><li>Keep each pull request on a single topic and describe what changed, why and how you tested it.</li><li>Call out anything that changes the wire protocol, the world format or the configuration files.</li><li>Link the related issue, and answer review comments with new commits.</li></ul>
+<h2 id="report-a-bug">Report a bug</h2>
+<p>Open an <a href="https://github.com/CurseStoneORG/CurseStone/issues">issue</a> with:</p>
+<ul><li>the version from <code>/version</code> and your platform,</li><li>exact steps to reproduce the problem,</li><li>what you expected and what happened instead,</li><li>the relevant log output,</li><li>a <code>/workbench report</code> for performance problems or disconnects,</li><li>the crash dump, if the server crashed.</li></ul>
+<p>Report security problems privately to the maintainers, not in a public issue.</p>
+<h2 id="license">License</h2>
+<p>CurseStone is licensed under LGPL-3.0-or-later. A contribution is released under the same license.</p>
+<div class="pager"><a class="prev" href="../project/architecture.html"><span>Previous</span>Architecture</a><a class="next" href="../project/changelog.html"><span>Next</span>Changelog</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnostics - CurseStone docs</title>
+<meta name="description" content="CurseStone has several tools to find out why a server is slow, disconnects players or crashes.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/server/diagnostics">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/server/diagnostics">
+<meta property="og:title" content="Diagnostics - CurseStone docs">
+<meta property="og:description" content="CurseStone has several tools to find out why a server is slow, disconnects players or crashes.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=1e915c7259">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>Diagnostics</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html" aria-current="page">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html" aria-current="page">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Server</p><h1>Diagnostics</h1>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#status">Status</a></li><li><a href="#workbench">Workbench</a></li><li><a href="#crash-dumps">Crash dumps</a></li><li><a href="#client-lost-reports">Client-lost reports</a></li><li><a href="#console-output">Console output</a></li></ul></nav>
+<p>CurseStone has several tools to find out why a server is slow, disconnects players or crashes.</p>
+<h2 id="status">Status</h2>
+<p><code>/status</code> prints server RAM, TPS, players, plugins and the tick time of each world, including the per-tick cost of the light engine.</p>
+<h2 id="workbench">Workbench</h2>
+<p><code>/workbench</code> runs a diagnostics session with six modules:</p>
+<ul><li>A TPS monitor that records the real TPS every second.</li><li>A tick profiler that times each phase of a server tick.</li><li>A packet logger for every incoming and outgoing packet.</li><li>RakLib statistics: counters for sent, received and retransmitted datagrams.</li><li>A network watchdog on its own thread, which detects stalls of the main thread.</li><li>A disconnect dump that captures the server state when a player disconnects.</li></ul>
+<div class="table"><table><thead><tr><th>Command</th><th>Description</th></tr></thead><tbody><tr><td><code>/workbench start</code></td><td>Start collecting.</td></tr><tr><td><code>/workbench status</code></td><td>Print the current state to the console.</td></tr><tr><td><code>/workbench report</code></td><td>Export a snapshot to <code>./workbench/&lt;timestamp&gt;_snapshot/</code>.</td></tr><tr><td><code>/workbench stop</code></td><td>Stop collecting and export the reports to <code>./workbench/&lt;timestamp&gt;/</code>.</td></tr></tbody></table></div>
+<p>Attach a report when you open an issue about performance or disconnects.</p>
+<h2 id="crash-dumps">Crash dumps</h2>
+<p>When the server hits a fatal error it writes a JSON crash dump with the reason and a backtrace. Release builds ship with debug symbols, so the backtrace points to source lines. Attach the dump to your bug report.</p>
+<h2 id="client-lost-reports">Client-lost reports</h2>
+<p>When a session dies without a clean disconnect, the server writes a client-lost report that helps with network diagnostics.</p>
+<h2 id="console-output">Console output</h2>
+<p>Debug output is hidden by default. Set <code>settings.debug-mode: true</code> in <code>cursestone.yml</code> to show packet traces, RakNet diagnostics, hexdumps and verbose gameplay traces. See <a href="../server/configuration.html">Configuration</a>.</p>
+<div class="pager"><a class="prev" href="../server/worlds.html"><span>Previous</span>Worlds</a><a class="next" href="../plugin/index.html"><span>Next</span>Overview</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

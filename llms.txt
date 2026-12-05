@@ -1,23 +1,15 @@
 # CurseStone
 
-> CurseStone es un software de servidor de código abierto para Minecraft: Pocket Edition 0.15.x (protocolo 84), escrito en C++20 y enfocado en alto rendimiento.
+> CurseStone is an open source server for Minecraft: Pocket Edition, written in C++20 and focused on performance.
 
-## Proyecto
+## Project
 
-- [Sitio oficial](https://cursestoneorg.github.io/): presentación, releases, contribuidores, redes y documentación
-- [Releases](https://cursestoneorg.github.io/releases/): versiones publicadas con sus notas y archivos
-- [Repositorio en GitHub](https://github.com/CurseStoneORG/CurseStone): código fuente (rama stable)
+- [Official site](https://cursestoneorg.github.io/): overview, downloads and documentation
+- [Documentation](https://cursestoneorg.github.io/docs/): installation, configuration, worlds, plugins in Lua and C++
+- [Releases](https://cursestoneorg.github.io/releases/): every published version with notes and downloads
+- [GitHub](https://github.com/CurseStoneORG/CurseStone): source code
 
-## Documentación
-
-- [Documentación inicial](https://cursestoneorg.github.io/docs/): guía para empezar
-- [Documentación completa](https://cursestoneorg.github.io/doxygen-docs/): referencia completa del software
-
-## Web antigua
-
-- [Primera web de CurseStone](https://cursestonesoftware.netlify.app/): sitio original del proyecto, creado por pkz.byt
-
-## Comunidad
+## Community
 
 - [Discord](https://discord.gg/h6TXynYC8p)
 - [YouTube](https://youtube.com/@CurseStoneTeam)

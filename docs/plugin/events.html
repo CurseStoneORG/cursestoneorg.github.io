@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events - CurseStone docs</title>
+<meta name="description" content="Events let a plugin react to what happens on the server. Lua plugins subscribe with events.on and can raise their own events with events.fire.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/plugin/events">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/plugin/events">
+<meta property="og:title" content="Events - CurseStone docs">
+<meta property="og:description" content="Events let a plugin react to what happens on the server. Lua plugins subscribe with events.on and can raise their own events with events.fire.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=1e915c7259">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>Events</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html" aria-current="page">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html" aria-current="page">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Plugins</p><h1>Events</h1>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#priorities">Priorities</a></li><li><a href="#cancellable-events">Cancellable events</a></li><li><a href="#event-list">Event list</a></li></ul></nav>
+<p>Events let a plugin react to what happens on the server. Lua plugins subscribe with <code>events.on</code> and can raise their own events with <code>events.fire</code>.</p>
+<h2 id="priorities">Priorities</h2>
+<p>Listeners of the same event are called in priority order:</p>
+<div class="table"><table><thead><tr><th>Order</th><th>Priority</th></tr></thead><tbody><tr><td>1</td><td><code>LOWEST</code></td></tr><tr><td>2</td><td><code>LOW</code></td></tr><tr><td>3</td><td><code>NORMAL</code></td></tr><tr><td>4</td><td><code>HIGH</code></td></tr><tr><td>5</td><td><code>HIGHEST</code></td></tr><tr><td>6</td><td><code>MONITOR</code></td></tr></tbody></table></div>
+<p>Lower priorities run first, so higher ones have the last word on the outcome. <code>MONITOR</code> listeners run last and only observe the final result: they should not change the event.</p>
+<h2 id="cancellable-events">Cancellable events</h2>
+<p>A cancellable event can be cancelled by a listener, which stops the action. When a plugin cancels a block edit, the server tells the client the real state of the block so it does not desync.</p>
+<h2 id="event-list">Event list</h2>
+<p>The events of this release, by category:</p>
+<div class="table"><table><thead><tr><th>Category</th><th>Events</th></tr></thead><tbody><tr><td>Player</td><td><code>PlayerPreLogin</code>, <code>PlayerCreation</code>, <code>PlayerJoin</code>, <code>PlayerQuit</code>, <code>PlayerChat</code>, <code>PlayerMove</code>, <code>PlayerTeleport</code>, <code>PlayerRespawn</code>, <code>PlayerDeath</code>, <code>PlayerGamemodeChange</code>, <code>PlayerInteract</code>, <code>PlayerInteractEntity</code>, <code>PlayerItemHeld</code>, <code>PlayerItemConsume</code>, <code>PlayerDropItem</code>, <code>PlayerAnimation</code>, <code>PlayerToggleSneak</code>, <code>PlayerToggleSprint</code>, <code>PlayerHungerChange</code>, <code>PlayerExhaust</code>, <code>PlayerBedEnter</code>, <code>PlayerBedLeave</code>, <code>PlayerBucketFill</code></td></tr><tr><td>Block</td><td><code>BlockPlace</code>, <code>BlockBreak</code>, <code>BlockUpdate</code>, <code>BlockBurn</code>, <code>BlockForm</code>, <code>BlockGrow</code>, <code>BlockSpread</code>, <code>LeavesDecay</code>, <code>DoorToggle</code>, <code>SignChange</code></td></tr><tr><td>Entity</td><td><code>EntitySpawn</code>, <code>EntityDespawn</code>, <code>EntityDeath</code>, <code>EntityDamage</code>, <code>EntityDamageByEntity</code>, <code>EntityRegainHealth</code>, <code>EntityEffect</code>, <code>EntityExplosion</code>, <code>EntityTeleport</code>, <code>EntityPortalEnter</code>, <code>ProjectileLaunch</code>, <code>ProjectileHit</code></td></tr><tr><td>Inventory</td><td><code>InventoryOpen</code>, <code>InventoryClose</code>, <code>InventoryClick</code>, <code>InventoryTransaction</code>, <code>InventoryPickupItem</code>, <code>CraftItem</code>, <code>FurnaceBurn</code>, <code>FurnaceSmelt</code></td></tr><tr><td>World</td><td><code>WorldLoad</code>, <code>WorldUnload</code>, <code>ChunkLoad</code>, <code>ChunkUnload</code>, <code>ChunkPopulate</code>, <code>WeatherChange</code></td></tr><tr><td>Plugin</td><td><code>PluginEnable</code>, <code>PluginDisable</code></td></tr><tr><td>Network</td><td><code>PacketReceive</code>, <code>PacketSend</code></td></tr></tbody></table></div>
+<p>The packet events need <code>settings.plugin-packet-hooks</code> to be enabled, see <a href="../plugin/index.html">Overview</a>.</p>
+<div class="pager"><a class="prev" href="../native/index.html"><span>Previous</span>Native plugins</a><a class="next" href="../project/architecture.html"><span>Next</span>Architecture</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

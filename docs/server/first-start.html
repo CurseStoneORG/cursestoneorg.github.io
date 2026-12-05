@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First start - CurseStone docs</title>
+<meta name="description" content="The first time the server starts it has no configuration, so it runs a short setup wizard in the console.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/server/first-start">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/server/first-start">
+<meta property="og:title" content="First start - CurseStone docs">
+<meta property="og:description" content="The first time the server starts it has no configuration, so it runs a short setup wizard in the console.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=1e915c7259">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>First start</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html" aria-current="page">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html" aria-current="page">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Server</p><h1>First start</h1>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-setup-wizard">The setup wizard</a></li><li><a href="#incomplete-configuration-files">Incomplete configuration files</a></li><li><a href="#connect">Connect</a></li><li><a href="#stop-the-server">Stop the server</a></li></ul></nav>
+<p>The first time the server starts it has no configuration, so it runs a short setup wizard in the console.</p>
+<h2 id="the-setup-wizard">The setup wizard</h2>
+<div class="table"><table><thead><tr><th>Question</th><th>Default</th><th>Written to</th></tr></thead><tbody><tr><td>Server name</td><td><code>CurseStone</code></td><td><code>motd</code> in <code>server.properties</code></td></tr><tr><td>Maximum players</td><td><code>20</code></td><td><code>max-players</code></td></tr><tr><td>Port</td><td><code>19132</code></td><td><code>server-port</code></td></tr><tr><td>World name</td><td><code>world</code></td><td><code>world-name</code></td></tr><tr><td>World type</td><td><code>normal</code></td><td><code>world.generator</code> in <code>cursestone.yml</code></td></tr><tr><td>Default game mode</td><td><code>0</code></td><td><code>gamemode</code></td></tr><tr><td>Difficulty</td><td><code>1</code></td><td><code>difficulty</code></td></tr><tr><td>Whitelist</td><td>no</td><td><code>white-list</code></td></tr></tbody></table></div>
+<p>The wizard writes two files: <code>server.properties</code> for the basic settings and <code>cursestone.yml</code> for the advanced ones. See <a href="../server/configuration.html">Configuration</a> for every option.</p>
+<h2 id="incomplete-configuration-files">Incomplete configuration files</h2>
+<p>A <code>server.properties</code> that exists but is empty, or holds only a couple of options, is completed with every missing option on start. Hosting panels such as Pterodactyl often ship such a short file.</p>
+<h2 id="connect">Connect</h2>
+<p>In Minecraft: Pocket Edition, add a server with the address of the machine and port <code>19132</code>. The server listens on that port over UDP.</p>
+<p>The server name shown in the client list comes from <code>motd</code> in <code>server.properties</code>. When <code>settings.motd</code> is set in <code>cursestone.yml</code>, that value wins.</p>
+<h2 id="stop-the-server">Stop the server</h2>
+<p>Type <code>stop</code> in the console. Use <code>save</code> to write the worlds to disk at any time. Worlds are also saved automatically, see <code>settings.autosave-ticks</code> in <a href="../server/configuration.html">Configuration</a>.</p>
+<div class="pager"><a class="prev" href="../index.html"><span>Previous</span>Installation</a><a class="next" href="../server/configuration.html"><span>Next</span>Configuration</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

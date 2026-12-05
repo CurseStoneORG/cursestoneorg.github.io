@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture - CurseStone docs</title>
+<meta name="description" content="CurseStone is a cross-platform Minecraft: Pocket Edition server written primarily in C++. Third-party code is kept apart in third_party/, which bundles Lua...">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/project/architecture">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/project/architecture">
+<meta property="og:title" content="Architecture - CurseStone docs">
+<meta property="og:description" content="CurseStone is a cross-platform Minecraft: Pocket Edition server written primarily in C++. Third-party code is kept apart in third_party/, which bundles Lua...">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=1e915c7259">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>Architecture</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html" aria-current="page">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html" aria-current="page">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Project</p><h1>Architecture</h1>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#repository-layout">Repository layout</a></li><li><a href="#source-layout">Source layout</a></li><li><a href="#one-api-for-two-languages">One API for two languages</a></li><li><a href="#monolithic-build">Monolithic build</a></li><li><a href="#conventions">Conventions</a></li></ul></nav>
+<p>CurseStone is a cross-platform Minecraft: Pocket Edition server written primarily in C++. Third-party code is kept apart in <code>third_party/</code>, which bundles Lua 5.4. Everything else lives in the <code>cursestone</code> namespace.</p>
+<h2 id="repository-layout">Repository layout</h2>
+<div class="table"><table><thead><tr><th>Path</th><th>Contents</th></tr></thead><tbody><tr><td><code>src/</code></td><td>The server sources.</td></tr><tr><td><code>include/cursestone/</code></td><td>The public plugin API headers, the facades that native plugins compile against.</td></tr><tr><td><code>sdk/</code></td><td>The portable SDK builders and examples for native plugins.</td></tr><tr><td><code>cmake/</code></td><td>CMake modules for Android and Windows, and the Lua binding generator.</td></tr><tr><td><code>third_party/lua/</code></td><td>The bundled Lua 5.4.</td></tr><tr><td><code>changelogs/</code></td><td>Release notes in English and Spanish.</td></tr><tr><td><code>Doxyfile</code></td><td>Configuration of the API documentation.</td></tr><tr><td><code>build_local.sh</code></td><td>Build without CMake.</td></tr><tr><td><code>start.sh</code>, <code>start.bat</code></td><td>Launchers that restart the server after a crash.</td></tr></tbody></table></div>
+<h2 id="source-layout">Source layout</h2>
+<div class="table"><table><thead><tr><th>Folder</th><th>Role</th></tr></thead><tbody><tr><td><code>block/</code>, <code>item/</code>, <code>tile/</code></td><td>Blocks, items and block entities such as chests, furnaces and signs.</td></tr><tr><td><code>entity/</code>, <code>player/</code>, <code>inventory/</code></td><td>Entities, players and inventories.</td></tr><tr><td><code>world/</code></td><td>Worlds, generators, chunk storage formats, the light engine, sounds and loot.</td></tr><tr><td><code>network/</code></td><td>The RakLib interface, sessions and protocol packets.</td></tr><tr><td><code>nbt/</code></td><td>The NBT tag classes.</td></tr><tr><td><code>command/</code></td><td>The command map and the built-in commands.</td></tr><tr><td><code>event/</code></td><td>The event system and every event class.</td></tr><tr><td><code>plugin/</code></td><td>The plugin manager, the Lua and SDK backends and the API descriptor.</td></tr><tr><td><code>scheduler/</code></td><td>Scheduling of delayed and repeating tasks.</td></tr><tr><td><code>permission/</code></td><td>Permission nodes and operators.</td></tr><tr><td><code>physics/</code>, <code>redstone/</code>, <code>math/</code></td><td>Movement physics, redstone and the math types.</td></tr><tr><td><code>wizard/</code></td><td>The first-run setup wizard.</td></tr><tr><td><code>workbench/</code>, <code>diagnostics/</code></td><td>The diagnostics tools and the diagnostic engine.</td></tr><tr><td><code>logger/</code>, <code>utils/</code></td><td>Logging, configuration and shared helpers.</td></tr></tbody></table></div>
+<h2 id="one-api-for-two-languages">One API for two languages</h2>
+<p>The plugin API is described once, in <code>src/plugin/api/Descriptor.h</code>. At build time a generator turns that description into the Lua bindings and the API documentation, and the native SDK reads the same surface. A member that disappears from the server breaks the build instead of a plugin.</p>
+<h2 id="monolithic-build">Monolithic build</h2>
+<p>The Linux and Android archives ship one binary. The whole core is linked inside <code>CurseStone</code>, and plugins resolve their SDK symbols against the executable when they load. The CMake option <code>CURSESTONE_MONOLITHIC</code> selects this layout.</p>
+<h2 id="conventions">Conventions</h2>
+<ul><li>Types are <code>PascalCase</code>, methods are <code>camelCase</code>, data members end with <code>_</code>, and protocol constants are <code>UPPER_SNAKE</code>.</li><li>Keep server code in the <code>cursestone</code> namespace and its sub-namespaces.</li><li>Follow the existing error-handling practice. Do not introduce exceptions unless the architecture calls for it.</li><li>Keep headers self-contained, with include guards and forward declarations.</li><li>Respect the threading rules: game state is only touched as the established synchronization allows, and asynchronous work goes through the existing scheduling abstractions.</li><li>Isolate platform-specific code behind abstractions and build configuration.</li><li>Register blocks, items, commands, packets and events through the existing registration mechanisms.</li></ul>
+<div class="pager"><a class="prev" href="../plugin/events.html"><span>Previous</span>Events</a><a class="next" href="../project/contributing.html"><span>Next</span>Contributing</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

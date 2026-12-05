@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native plugins - CurseStone docs</title>
+<meta name="description" content="A native plugin is a C++20 shared library. It subclasses cs::Plugin, overrides the hooks it needs and stamps itself with the CS_PLUGIN macro. It is built...">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/native/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/native/">
+<meta property="og:title" content="Native plugins - CurseStone docs">
+<meta property="og:description" content="A native plugin is a C++20 shared library. It subclasses cs::Plugin, overrides the hooks it needs and stamps itself with the CS_PLUGIN macro. It is built...">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=1e915c7259">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>Native plugins</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html" aria-current="page">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html" aria-current="page">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Plugins</p><h1>Native plugins</h1>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#minimal-plugin">Minimal plugin</a></li><li><a href="#build">Build</a></li><li><a href="#what-the-builders-do">What the builders do</a></li><li><a href="#get-the-sdk">Get the SDK</a></li><li><a href="#platforms-and-compatibility">Platforms and compatibility</a></li><li><a href="#examples">Examples</a></li></ul></nav>
+<p>A native plugin is a C++20 shared library. It subclasses <code>cs::Plugin</code>, overrides the hooks it needs and stamps itself with the <code>CS_PLUGIN</code> macro. It is built with the portable SDK: one folder, one command, and no CMake.</p>
+<h2 id="minimal-plugin">Minimal plugin</h2>
+<pre tabindex="0"><code>#include "cursestone/Plugin.h"
+
+class MyPlugin : public cs::Plugin {
+  public:
+    bool onEnable() override {
+        getLogger().info("hello!");
+        return true;
+    }
+
+    void onDisable() override {}
+};
+
+CS_PLUGIN(MyPlugin, "MyPlugin", "1.0.0", "You")</code></pre>
+<p>The hooks are <code>onLoad</code>, <code>onEnable</code> and <code>onDisable</code>. <code>CS_PLUGIN</code> takes the class, the name, the version and the author.</p>
+<h2 id="build">Build</h2>
+<p>Copy the SDK folder anywhere and run its builder:</p>
+<div class="table"><table><thead><tr><th>Platform</th><th>Command</th><th>Output</th></tr></thead><tbody><tr><td>Linux, macOS, Termux</td><td><code>sh build.sh MyPlugin.cpp</code></td><td><code>MyPlugin.so</code></td></tr><tr><td>Windows (MSVC)</td><td><code>build.bat MyPlugin.cpp</code></td><td><code>MyPlugin.dll</code></td></tr></tbody></table></div>
+<p>Options:</p>
+<ul><li><code>-o Name</code> names the output file.</li><li><code>--hash</code> (<code>-Hash</code> on Windows) prints the ABI hash of the SDK folder.</li><li><code>CXX=</code> overrides the compiler on Linux and Termux.</li></ul>
+<p>Then drop the binary into the server's <code>plugins/</code> folder, with no manifest.</p>
+<h2 id="what-the-builders-do">What the builders do</h2>
+<ul><li>They compile as C++20 with the SDK include directories.</li><li>They stamp the plugin with the ABI hash, an MD5 over the sorted public headers.</li><li>On Linux they build a position-independent shared library with hidden visibility and never link against the server: the server executable provides the API when the plugin is loaded.</li><li>On Windows they build a Release DLL against the import library <code>lib/cursestone-sdk.lib</code>.</li></ul>
+<h2 id="get-the-sdk">Get the SDK</h2>
+<ul><li>It ships in every <code>CurseStone-SDK-&lt;platform&gt;</code> release artifact.</li><li>From a source checkout, run <code>cmake -B build &amp;&amp; cmake --build build --target portable-sdk</code>. The SDK lands in <code>build/portable-sdk/</code>.</li></ul>
+<h2 id="platforms-and-compatibility">Platforms and compatibility</h2>
+<p>Build the plugin on the platform it will run on: a <code>.so</code> on Linux, a <code>.dll</code> with MSVC, and for Android use the NDK clang++ from Termux:</p>
+<pre tabindex="0"><code>CXX=$TOOLCHAIN/bin/aarch64-linux-android24-clang++ sh build.sh MyPlugin.cpp</code></pre>
+<p>A plugin that does not match the server is refused at load time instead of crashing the process:</p>
+<div class="table"><table><thead><tr><th>Code</th><th>Cause</th></tr></thead><tbody><tr><td><code>E1010</code></td><td>The plugin was built against headers that differ from the server's. Rebuild it with the SDK of the server version.</td></tr><tr><td><code>E1011</code></td><td>On Windows, the plugin was not built in Release with the <code>/MD</code> runtime.</td></tr></tbody></table></div>
+<h2 id="examples">Examples</h2>
+<p>The SDK ships three examples in <code>sdk/examples/</code>: <code>Hello.cpp</code>, <code>FloatingText.cpp</code> and <code>PluginNpc.cpp</code>.</p>
+<div class="pager"><a class="prev" href="../lua/index.html"><span>Previous</span>Lua plugins</a><a class="next" href="../plugin/events.html"><span>Next</span>Events</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>
