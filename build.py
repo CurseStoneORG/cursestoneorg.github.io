@@ -162,7 +162,7 @@ def head(title, prefix, path, description=DESCRIPTION, verify=False, robots="ind
 <meta property="og:description" content="{description}">
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0a0d11">
+<meta name="theme-color" content="#05070a">
 <link rel="icon" href="{prefix}assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{prefix}assets/style.css">
 </head>
