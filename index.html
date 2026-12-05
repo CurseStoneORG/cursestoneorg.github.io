@@ -17,7 +17,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#05070a">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=67433330e0">
+<link rel="stylesheet" href="assets/style.css?v=ac5b5dd510">
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
@@ -34,6 +34,14 @@
 <li>platforms <b>Linux, Android, Windows</b></li>
 <li id="downloads" hidden>downloads <b></b></li>
 </ul>
+<div class="buttons">
+<a class="button" href="docs/index.html">Read the docs</a>
+<a class="button" href="https://github.com/CurseStoneORG/CurseStone">GitHub</a>
+<a class="button" href="releases/index.html">Releases</a>
+<a class="button" href="https://discord.gg/h6TXynYC8p">Discord</a>
+</div>
+</div>
+<img class="hero-logo" src="assets/logo.svg" alt="CurseStone">
 <div class="get">
 <div class="picker">
 <p class="picker-title">Server <span id="server-version"></span></p>
@@ -46,23 +54,24 @@
 <a class="button" id="sdk" href="https://github.com/CurseStoneORG/CurseStone/tree/stable/sdk">Get the SDK</a>
 </div>
 </div>
-<div class="buttons">
-<a class="button" href="docs/index.html">Read the docs</a>
-<a class="button" href="https://github.com/CurseStoneORG/CurseStone">GitHub</a>
-<a class="button" href="releases/index.html">Releases</a>
-<a class="button" href="https://discord.gg/h6TXynYC8p">Discord</a>
-</div>
-</div>
-<img class="hero-logo" src="assets/logo.svg" alt="CurseStone">
 </div>
 
-<section>
+<section class="intro">
 <h2>What CurseStone is</h2>
 <p>CurseStone is server software for Minecraft: Pocket Edition, inspired by <a href="https://github.com/pmmp/PocketMine-MP">PocketMine-MP</a> and its approach to a customizable multiplayer server. It is an independent project with its own architecture and implementation.</p>
 <p>It is a single native program: no runtime to install and nothing to set up before you play. The core is written in C++20 and targets Minecraft: Pocket Edition.</p>
 </section>
 
-<section>
+<section class="start">
+<h2>Start in a minute</h2>
+<p>Download the archive for your platform from the <a href="https://github.com/CurseStoneORG/CurseStone/releases">releases page</a>, extract it and run the launcher:</p>
+<pre tabindex="0"><code>unzip CurseStone-&lt;version&gt;-linux-x86_64.zip -d cursestone
+cd cursestone
+./start.sh</code></pre>
+<p>The first start runs a setup wizard in the console and writes <code>server.properties</code> and <code>cursestone.yml</code>. Then add the server in your client, on port <code>19132</code> by default.</p>
+</section>
+
+<section class="what">
 <h2>What you can do with it</h2>
 <ul class="features">
 <li><h3>Run it anywhere</h3><p>Builds for Linux x86-64 and ARM64, Android through Termux, and Windows. It runs on hosting panels such as Pterodactyl.</p></li>
@@ -78,16 +87,7 @@
 </ul>
 </section>
 
-<section>
-<h2>Start in a minute</h2>
-<p>Download the archive for your platform from the <a href="https://github.com/CurseStoneORG/CurseStone/releases">releases page</a>, extract it and run the launcher:</p>
-<pre tabindex="0"><code>unzip CurseStone-&lt;version&gt;-linux-x86_64.zip -d cursestone
-cd cursestone
-./start.sh</code></pre>
-<p>The first start runs a setup wizard in the console and writes <code>server.properties</code> and <code>cursestone.yml</code>. Then add the server in your client, on port <code>19132</code> by default.</p>
-</section>
-
-<section>
+<section class="next">
 <h2>Next</h2>
 <ul class="links">
 <li><a href="docs/index.html">Install and run CurseStone</a></li>
@@ -97,7 +97,7 @@ cd cursestone
 </ul>
 </section>
 
-<section>
+<section class="more">
 <h2>Links</h2>
 <ul class="links">
 <li><a href="releases/index.html">All releases</a></li>
