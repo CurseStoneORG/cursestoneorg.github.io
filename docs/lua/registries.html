@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lua API: registries - CurseStone docs</title>
+<meta name="description" content="The registries global adds content the server does not ship: entity types, items and effects. Everything here is trusted-only, because a registration...">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/lua/registries">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/lua/registries">
+<meta property="og:title" content="Lua API: registries - CurseStone docs">
+<meta property="og:description" content="The registries global adds content the server does not ship: entity types, items and effects. Everything here is trusted-only, because a registration...">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=73ccbb750f">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>Lua API: registries</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li><li><a href="../lua/core.html">Lua API: core</a></li><li><a href="../lua/players.html">Lua API: server and players</a></li><li><a href="../lua/worlds.html">Lua API: worlds and entities</a></li><li><a href="../lua/scheduler-commands.html">Lua API: scheduler and commands</a></li><li><a href="../lua/registries.html" aria-current="page">Lua API: registries</a></li><li><a href="../plugin/event-reference.html">Event reference</a></li><li><a href="../native/plugin-api.html">Native API: plugin</a></li><li><a href="../native/server-api.html">Native API: server</a></li><li><a href="../native/registries.html">Native API: registries</a></li><li><a href="../native/events.html">Native API: events</a></li><li><a href="../native/c-api.html">Native API: C ABI</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li><li><a href="../lua/core.html">Lua API: core</a></li><li><a href="../lua/players.html">Lua API: server and players</a></li><li><a href="../lua/worlds.html">Lua API: worlds and entities</a></li><li><a href="../lua/scheduler-commands.html">Lua API: scheduler and commands</a></li><li><a href="../lua/registries.html" aria-current="page">Lua API: registries</a></li><li><a href="../plugin/event-reference.html">Event reference</a></li><li><a href="../native/plugin-api.html">Native API: plugin</a></li><li><a href="../native/server-api.html">Native API: server</a></li><li><a href="../native/registries.html">Native API: registries</a></li><li><a href="../native/events.html">Native API: events</a></li><li><a href="../native/c-api.html">Native API: C ABI</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Plugins</p><h1>Lua API: registries</h1>
+
+<p>The <code>registries</code> global adds content the server does not ship: entity types, items and effects. Everything here is trusted-only, because a registration changes the game for the whole server: mark the plugin <code>trusted: true</code> in the manifest, see <a href="../plugin/index.html">Overview</a>.</p>
+<p>Every registration is owned by the plugin that made it: a <code>/plugins reload</code> or a server shutdown retires the entries of a disabled plugin. Registering is one-time work for <code>onEnable</code>, and collisions return <code>false</code> instead of throwing.</p>
+<h2 id="functions">Functions</h2>
+<div class="table"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>registries.registerEntity(id, name, aliases, maxHealth)</code></td><td>Registers a mob type. <code>aliases</code> is a table of alternative names, <code>maxHealth</code> defaults to <code>20</code>. Returns <code>false</code> when the id, the name or an alias collides with a built-in or another plugin's registration.</td></tr><tr><td><code>registries.registerItem(id)</code></td><td>Registers a custom item id, <code>1..65535</code>; the item answers to <code>player.giveItem</code> and the inventory calls. Returns <code>false</code> when the id is out of range.</td></tr><tr><td><code>registries.registerEffect(id, name)</code></td><td>Registers a custom effect id; the vanilla ids stay reserved.</td></tr><tr><td><code>registries.enablePacketHooks()</code></td><td>Arms the packet hooks for this plugin. Refused while the operator has not enabled <code>settings.plugin-packet-hooks</code> in <code>cursestone.yml</code>, see <a href="../plugin/events.html">Events</a>.</td></tr></tbody></table></div>
+<pre tabindex="0"><code>function M.onEnable()
+    local ok = registries.registerEntity(1200, "guard", {"castle_guard"}, 30)
+    if not ok then
+        log.warn("guard entity type is taken")
+        return
+    end
+    registries.registerItem(4000)
+    registries.registerEffect(200, "poison_cloud")
+end</code></pre>
+<p>A registered entity type spawns with <code>world:spawnEntity</code> by name, alias or id, see <a href="../lua/worlds.html">Worlds and entities</a>. The counts behind the <code>/status</code> entity meter include these bodies as plugin entities.</p>
+<h2 id="what-stays-native">What stays native</h2>
+<p>World generators and crafting recipes need C++ factories and constructors, so they are reachable only from native plugins through the same registries, see <a href="../native/registries.html">Registries and services</a>. Both surfaces write into one shared registry: a generator registered by a native plugin serves <code>server.loadWorld</code> for every world on the server, whatever plugin loads it.</p>
+<div class="pager"><a class="prev" href="../lua/scheduler-commands.html"><span>Previous</span>Lua API: scheduler and commands</a><a class="next" href="../plugin/event-reference.html"><span>Next</span>Event reference</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

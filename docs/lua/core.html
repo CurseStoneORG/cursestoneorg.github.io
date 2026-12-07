@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lua API: core - CurseStone docs</title>
+<meta name="description" content="The core globals every Lua plugin uses: logging, the plugin&#x27;s own metadata and resources, and the private data folder. See Lua plugins for the manifest and...">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/lua/core">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/lua/core">
+<meta property="og:title" content="Lua API: core - CurseStone docs">
+<meta property="og:description" content="The core globals every Lua plugin uses: logging, the plugin&#x27;s own metadata and resources, and the private data folder. See Lua plugins for the manifest and...">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=73ccbb750f">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>Lua API: core</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li><li><a href="../lua/core.html" aria-current="page">Lua API: core</a></li><li><a href="../lua/players.html">Lua API: server and players</a></li><li><a href="../lua/worlds.html">Lua API: worlds and entities</a></li><li><a href="../lua/scheduler-commands.html">Lua API: scheduler and commands</a></li><li><a href="../lua/registries.html">Lua API: registries</a></li><li><a href="../plugin/event-reference.html">Event reference</a></li><li><a href="../native/plugin-api.html">Native API: plugin</a></li><li><a href="../native/server-api.html">Native API: server</a></li><li><a href="../native/registries.html">Native API: registries</a></li><li><a href="../native/events.html">Native API: events</a></li><li><a href="../native/c-api.html">Native API: C ABI</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li><li><a href="../lua/core.html" aria-current="page">Lua API: core</a></li><li><a href="../lua/players.html">Lua API: server and players</a></li><li><a href="../lua/worlds.html">Lua API: worlds and entities</a></li><li><a href="../lua/scheduler-commands.html">Lua API: scheduler and commands</a></li><li><a href="../lua/registries.html">Lua API: registries</a></li><li><a href="../plugin/event-reference.html">Event reference</a></li><li><a href="../native/plugin-api.html">Native API: plugin</a></li><li><a href="../native/server-api.html">Native API: server</a></li><li><a href="../native/registries.html">Native API: registries</a></li><li><a href="../native/events.html">Native API: events</a></li><li><a href="../native/c-api.html">Native API: C ABI</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Plugins</p><h1>Lua API: core</h1>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#log">log</a></li><li><a href="#plugin">plugin</a></li><li><a href="#data">data</a></li></ul></nav>
+<p>The core globals every Lua plugin uses: logging, the plugin's own metadata and resources, and the private data folder. See <a href="../lua/index.html">Lua plugins</a> for the manifest and the entry script, and <a href="../plugin/index.html">Overview</a> for the sandbox and the trusted flag.</p>
+<h2 id="log">log</h2>
+<pre tabindex="0"><code>log.info("HelloPlugin enabled")
+log.warn("file not found, using defaults")
+log.error("could not save the world")</code></pre>
+<div class="table"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>log.info(msg)</code></td><td>Informational line.</td></tr><tr><td><code>log.warn(msg)</code></td><td>Warning line.</td></tr><tr><td><code>log.error(msg)</code></td><td>Error line.</td></tr></tbody></table></div>
+<p>Every line is prefixed with <code>[&lt;plugin name&gt;] </code> and lands on the console and in the server log like a core line.</p>
+<h2 id="plugin">plugin</h2>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>plugin.name</code></td><td>This plugin's name from the manifest.</td></tr><tr><td><code>plugin.version</code></td><td>This plugin's version.</td></tr><tr><td><code>plugin.author</code></td><td>This plugin's author.</td></tr><tr><td><code>plugin.api</code></td><td>The server plugin API version, for example <code>"2.0.0"</code>.</td></tr><tr><td><code>plugin.include(path)</code></td><td>Loads another Lua file of this plugin. The path is relative to the plugin folder and exact (<code>"src/lib/util.lua"</code>); the result is cached, so repeated calls run the file once.</td></tr><tr><td><code>plugin.getResource(name)</code></td><td>Reads <code>resources/&lt;name&gt;</code> inside the plugin folder and returns its content, or <code>nil</code> plus a reason. <code>resources/</code> is the only valid resource folder.</td></tr><tr><td><code>plugin.saveResource(name, replace)</code></td><td>Copies <code>resources/&lt;name&gt;</code> into the plugin's data folder, creating parent folders. <code>replace</code> overwrites an existing file. Returns <code>true</code>, or <code>false</code> plus a reason.</td></tr><tr><td><code>plugin.listResources()</code></td><td>The paths inside <code>resources/</code>, relative and recursive.</td></tr></tbody></table></div>
+<p><code>plugin.saveResource</code> installs a default config on first start:</p>
+<pre tabindex="0"><code>plugin.saveResource("config.yml", false)
+local config = data.loadYml("config.yml")</code></pre>
+<p>The global function <code>import("core/Example")</code> is the short form of <code>plugin.include</code>: it looks for the module inside the plugin's <code>src/</code>, the <code>.lua</code> extension is optional, and the result is cached like <code>require</code>.</p>
+<h2 id="data">data</h2>
+<p>Every plugin owns the folder <code>data_pl/&lt;plugin&gt;/</code>, created when the plugin loads. All paths are relative to it and sanitized: absolute paths, <code>..</code> and backslashes are refused with an error, so a plugin cannot read or write outside its own folder.</p>
+<div class="table"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>data.read(file)</code></td><td>Raw file content, or <code>nil</code> plus a reason. Lua strings are binary-safe, so this reads any file type.</td></tr><tr><td><code>data.write(file, text)</code></td><td>Creates or overwrites the file. Returns <code>true</code>, or <code>nil</code> plus a reason.</td></tr><tr><td><code>data.exists(file)</code></td><td>Whether the file exists.</td></tr><tr><td><code>data.delete(file)</code></td><td>Deletes the file; <code>false</code> when it did not exist.</td></tr><tr><td><code>data.list()</code></td><td>The entry names of the data folder.</td></tr><tr><td><code>data.loadYml(file)</code></td><td>Parses the file as YAML into a table, or <code>nil</code> plus a reason.</td></tr><tr><td><code>data.saveYml(file, table)</code></td><td>Writes the table as YAML, overwriting the file.</td></tr><tr><td><code>data.loadJson(file)</code></td><td>Parses the file as JSON into a table, or <code>nil</code> plus a reason.</td></tr><tr><td><code>data.saveJson(file, table)</code></td><td>Writes the table as JSON, overwriting the file.</td></tr></tbody></table></div>
+<pre tabindex="0"><code>data.saveYml("homes.yml", { [playerName] = { x = 12, y = 64, z = -8 } })
+local homes = data.loadYml("homes.yml")</code></pre>
+<p>Subfolders inside the data folder work: the parent folders are created on write, and <code>data.list</code> returns only the top-level entries of the folder.</p>
+<div class="pager"><a class="prev" href="../plugin/events.html"><span>Previous</span>Events</a><a class="next" href="../lua/players.html"><span>Next</span>Lua API: server and players</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

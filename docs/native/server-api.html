@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native API: server - CurseStone docs</title>
+<meta name="description" content="Cross-plugin services are registered and looked up through the registries, see Native API: registries.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/native/server-api">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/native/server-api">
+<meta property="og:title" content="Native API: server - CurseStone docs">
+<meta property="og:description" content="Cross-plugin services are registered and looked up through the registries, see Native API: registries.">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=73ccbb750f">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>Native API: server</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li><li><a href="../lua/core.html">Lua API: core</a></li><li><a href="../lua/players.html">Lua API: server and players</a></li><li><a href="../lua/worlds.html">Lua API: worlds and entities</a></li><li><a href="../lua/scheduler-commands.html">Lua API: scheduler and commands</a></li><li><a href="../lua/registries.html">Lua API: registries</a></li><li><a href="../plugin/event-reference.html">Event reference</a></li><li><a href="../native/plugin-api.html">Native API: plugin</a></li><li><a href="../native/server-api.html" aria-current="page">Native API: server</a></li><li><a href="../native/registries.html">Native API: registries</a></li><li><a href="../native/events.html">Native API: events</a></li><li><a href="../native/c-api.html">Native API: C ABI</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li><li><a href="../lua/core.html">Lua API: core</a></li><li><a href="../lua/players.html">Lua API: server and players</a></li><li><a href="../lua/worlds.html">Lua API: worlds and entities</a></li><li><a href="../lua/scheduler-commands.html">Lua API: scheduler and commands</a></li><li><a href="../lua/registries.html">Lua API: registries</a></li><li><a href="../plugin/event-reference.html">Event reference</a></li><li><a href="../native/plugin-api.html">Native API: plugin</a></li><li><a href="../native/server-api.html" aria-current="page">Native API: server</a></li><li><a href="../native/registries.html">Native API: registries</a></li><li><a href="../native/events.html">Native API: events</a></li><li><a href="../native/c-api.html">Native API: C ABI</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Plugins</p><h1>Native API: server</h1>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#managers">Managers</a></li><li><a href="#worlds">Worlds</a></li><li><a href="#players">Players</a></li><li><a href="#plugins-and-services">Plugins and services</a></li><li><a href="#misc-surface">Misc surface</a></li><li><a href="#beyond-the-facade">Beyond the facade</a></li></ul></nav>
+<p><code>cs::Plugin::getServer()</code> hands out the <code>cs::Server</code> facade, declared in <code>cursestone/Server.h</code>. Every accessor returns the real core object: managers, worlds and players are live pointers, not copies and not string-keyed stand-ins. All of it is main-thread only, which the plugin hooks already guarantee, and world pointers are borrowed: they die with the world.</p>
+<h2 id="managers">Managers</h2>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>getPluginManager()</code></td><td>Finds and lists plugins, reloads them.</td></tr><tr><td><code>getScheduler()</code></td><td>The main-thread server scheduler.</td></tr><tr><td><code>getCommandMap()</code></td><td>Registers, overrides and dispatches commands.</td></tr><tr><td><code>getEventManager()</code></td><td>The server-wide event bus, see <a href="../native/events.html">Native API: events</a>.</td></tr></tbody></table></div>
+<h2 id="worlds">Worlds</h2>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>getDefaultWorld()</code></td><td>The spawn world, or <code>nullptr</code> before boot completes.</td></tr><tr><td><code>getWorlds()</code></td><td>Borrowed pointers to every loaded world.</td></tr><tr><td><code>getWorld(name)</code></td><td>The loaded world with that name, or <code>nullptr</code>.</td></tr><tr><td><code>loadWorld(name, generator, seed)</code></td><td>Loads or creates a world and registers it in the manifest so it reloads after restarts. Returns the world pointer, or <code>nullptr</code> on failure.</td></tr><tr><td><code>unloadWorld(name)</code></td><td>Unloads a world; the players inside move to the default one. <code>false</code> on failure.</td></tr></tbody></table></div>
+<h2 id="players">Players</h2>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>getPlayer(name)</code></td><td>The online player with that exact name, or <code>nullptr</code>.</td></tr><tr><td><code>getOnlinePlayers()</code></td><td>Snapshot of every online player.</td></tr></tbody></table></div>
+<h2 id="plugins-and-services">Plugins and services</h2>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>getPlugin(name)</code></td><td>The class-based plugin with that descriptor name, case-sensitive, or <code>nullptr</code>. Lua plugins and C API plugins are not <code>cs::Plugin</code> objects; reach them through <code>getPluginManager()-&gt;find(name)</code>.</td></tr></tbody></table></div>
+<p>Cross-plugin services are registered and looked up through the registries, see <a href="../native/registries.html">Native API: registries</a>.</p>
+<h2 id="misc-surface">Misc surface</h2>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>broadcast(msg)</code></td><td>Chat line to every connected player.</td></tr><tr><td><code>dispatchCommand(line)</code></td><td>Runs <code>"/line"</code> as the console; <code>false</code> when the command failed.</td></tr><tr><td><code>getMotd()</code></td><td>The configured message of the day.</td></tr><tr><td><code>getMaxPlayers()</code></td><td>The configured player limit.</td></tr><tr><td><code>getTps()</code></td><td>Rolling TPS, <code>0..20</code>.</td></tr><tr><td><code>getMspt()</code></td><td>Mean tick cost in milliseconds.</td></tr><tr><td><code>getCurrentTick()</code></td><td>Uptime in server ticks, 20 per second.</td></tr></tbody></table></div>
+<h2 id="beyond-the-facade">Beyond the facade</h2>
+<p>The facade is thin on purpose: the returned objects are the real core classes, and their public members are exported with <code>CS_API</code> visibility. A plugin that includes a core header — <code>cursestone/core/world/World.h</code> for example — calls those members directly, which is the supported way to reach deeper surface. The SDK ships that mirror in <code>include/cursestone/core/</code>.</p>
+<div class="pager"><a class="prev" href="../native/plugin-api.html"><span>Previous</span>Native API: plugin</a><a class="next" href="../native/registries.html"><span>Next</span>Native API: registries</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

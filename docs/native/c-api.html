@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native API: C ABI - CurseStone docs</title>
+<meta name="description" content="static const CsServerApi* g_api;">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/native/c-api">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/native/c-api">
+<meta property="og:title" content="Native API: C ABI - CurseStone docs">
+<meta property="og:description" content="static const CsServerApi* g_api;">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=73ccbb750f">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>Native API: C ABI</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li><li><a href="../lua/core.html">Lua API: core</a></li><li><a href="../lua/players.html">Lua API: server and players</a></li><li><a href="../lua/worlds.html">Lua API: worlds and entities</a></li><li><a href="../lua/scheduler-commands.html">Lua API: scheduler and commands</a></li><li><a href="../lua/registries.html">Lua API: registries</a></li><li><a href="../plugin/event-reference.html">Event reference</a></li><li><a href="../native/plugin-api.html">Native API: plugin</a></li><li><a href="../native/server-api.html">Native API: server</a></li><li><a href="../native/registries.html">Native API: registries</a></li><li><a href="../native/events.html">Native API: events</a></li><li><a href="../native/c-api.html" aria-current="page">Native API: C ABI</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li><li><a href="../lua/core.html">Lua API: core</a></li><li><a href="../lua/players.html">Lua API: server and players</a></li><li><a href="../lua/worlds.html">Lua API: worlds and entities</a></li><li><a href="../lua/scheduler-commands.html">Lua API: scheduler and commands</a></li><li><a href="../lua/registries.html">Lua API: registries</a></li><li><a href="../plugin/event-reference.html">Event reference</a></li><li><a href="../native/plugin-api.html">Native API: plugin</a></li><li><a href="../native/server-api.html">Native API: server</a></li><li><a href="../native/registries.html">Native API: registries</a></li><li><a href="../native/events.html">Native API: events</a></li><li><a href="../native/c-api.html" aria-current="page">Native API: C ABI</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Plugins</p><h1>Native API: C ABI</h1>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#entry-point">Entry point</a></li><li><a href="#metadata">Metadata</a></li><li><a href="#the-function-table">The function table</a></li><li><a href="#events">Events</a></li><li><a href="#handles">Handles</a></li></ul></nav>
+<p><code>cursestone/cursestone_api.h</code> is the plain-C plugin surface: no C++ types, no classes and no exceptions cross the boundary, so a plugin built by any compiler in any runtime configuration loads. It lives in the same shared library file as the C++ SDK path, and a library exporting both entries runs on the C path. The server stamps a versioned function table, the plugin fills lifecycle callbacks — that is the whole handshake.</p>
+<h2 id="entry-point">Entry point</h2>
+<pre tabindex="0"><code>#include &lt;cursestone/cursestone_api.h&gt;
+
+static const CsServerApi* g_api;
+
+static int onLoad(CsPlugin* plugin) {
+    g_api-&gt;logInfo(plugin, "loaded");
+    return 1;
+}
+
+static int onEnable(CsPlugin* plugin) {
+    (void)plugin;
+    return 1;
+}
+
+static void onDisable(CsPlugin* plugin) {
+    (void)plugin;
+}
+
+CURSESTONE_PLUGIN_EXPORT int cursestone_plugin_entry(
+    const CsServerApi* api, CsPlugin* plugin, CsPluginCallbacks* cb) {
+    if (api-&gt;versionMajor != CURSESTONE_C_API_MAJOR) {
+        return 0;
+    }
+    g_api = api;
+    cb-&gt;size = sizeof(CsPluginCallbacks);
+    cb-&gt;onLoad = onLoad;
+    cb-&gt;onEnable = onEnable;
+    cb-&gt;onDisable = onDisable;
+    cb-&gt;userData = NULL;
+    return 1;
+}</code></pre>
+<p>The entry point runs once after the library is opened. It compares <code>api-&gt;versionMajor</code> against <code>CURSESTONE_C_API_MAJOR</code> and returns <code>0</code> on a mismatch, which makes the server refuse the load with a diagnostic naming both versions; otherwise it fills <code>CsPluginCallbacks</code> — every hook may stay <code>NULL</code> — and returns <code>1</code>. <code>CURSESTONE_PLUGIN_EXPORT</code> on the two entry symbols is required: plugin builds compile with hidden visibility.</p>
+<h2 id="metadata">Metadata</h2>
+<p>The optional <code>cursestone_plugin_info()</code> export declares name, version, author and the dependency lists. The loader reads it before any plugin code runs; its <code>CsPluginInfo</code> carries a <code>size</code> field and the loader reads a member only when the size covers it.</p>
+<h2 id="the-function-table">The function table</h2>
+<p><code>CsServerApi</code> is append-only: fields are never removed or reordered, and a plugin that uses a newer field guards with the table size:</p>
+<pre tabindex="0"><code>if (api-&gt;size &gt; offsetof(CsServerApi, someNewerField)) {
+    api-&gt;someNewerField(...);
+}</code></pre>
+<p>Everything runs on the main server thread, command callbacks one tick after the invocation.</p>
+<div class="table"><table><thead><tr><th>Group</th><th>Functions</th></tr></thead><tbody><tr><td>Logging and misc</td><td><code>logInfo</code>, <code>logWarn</code>, <code>logError</code>, <code>dataFolder</code>, <code>broadcast</code></td></tr><tr><td>Players</td><td><code>findPlayer</code>, <code>playerCount</code>, <code>listPlayers</code>, <code>playerName</code>, <code>playerMessage</code>, <code>playerKick</code>, <code>playerTeleport</code>, <code>playerPosition</code>, <code>playerHealth</code>, <code>playerIsOp</code>, <code>playerHasPermission</code></td></tr><tr><td>Worlds</td><td><code>defaultWorld</code>, <code>findWorld</code>, <code>worldName</code>, <code>worldGetBlock</code>, <code>worldSetBlock</code></td></tr><tr><td>Events</td><td><code>subscribeEvent</code>, <code>eventCancel</code>, <code>eventIsCancelled</code></td></tr><tr><td>Commands</td><td><code>registerCommand</code>, <code>commandReply</code></td></tr><tr><td>Scheduler</td><td><code>scheduleLater</code>, <code>scheduleEvery</code>, <code>cancelTask</code></td></tr></tbody></table></div>
+<p><code>worldGetBlock</code> returns the block id, <code>0</code> outside loaded chunks; <code>worldSetBlock</code> writes id and metadata. <code>registerCommand</code> takes a lowercase name without the slash and a callback that receives the sender and the argument string; <code>commandReply</code> answers the invoker, chat for a player and the log for the console.</p>
+<h2 id="events">Events</h2>
+<pre tabindex="0"><code>g_api-&gt;subscribeEvent(plugin, "PlayerChat", CS_PRIORITY_NORMAL, 0, on_chat, NULL);</code></pre>
+<p><code>subscribeEvent</code> takes the event name, a <code>CS_PRIORITY_*</code> value, the <code>ignoreCancelled</code> flag, the callback and an opaque user pointer, and returns the subscription id. The accepted names are <code>PlayerJoin</code>, <code>PlayerQuit</code>, <code>PlayerChat</code>, <code>BlockBreak</code>, <code>BlockPlace</code> and <code>EntityDamage</code>; an unknown name returns <code>0</code>. The callback receives a <code>CsEvent*</code> valid only for that call, and <code>eventCancel</code> cancels the cancellable ones. The broader event set, with fields and cancellation rules, is reachable from C++ through the facade, see <a href="../native/events.html">Native API: events</a>.</p>
+<h2 id="handles">Handles</h2>
+<p><code>CsPlayer</code>, <code>CsWorld</code> and <code>CsEntity</code> are opaque, generation-stamped handles — never bare object pointers. When the backing object dies, every handle handed out before that moment expires: the next call through it returns <code>0</code>, <code>NULL</code> or an empty string instead of touching freed memory. <code>CsEvent*</code> is dispatch-scoped and <code>CsCommandSender*</code> invocation-scoped; <code>CsPlugin*</code> stays valid from entry until disable. Handles are owned by the plugin that received them and expire when it disables.</p>
+<div class="pager"><a class="prev" href="../native/events.html"><span>Previous</span>Native API: events</a><a class="next" href="../project/architecture.html"><span>Next</span>Architecture</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

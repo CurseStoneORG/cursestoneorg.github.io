@@ -10,10 +10,43 @@
     <loc>https://cursestoneorg.github.io/docs/lua/</loc>
   </url>
   <url>
+    <loc>https://cursestoneorg.github.io/docs/lua/core</loc>
+  </url>
+  <url>
+    <loc>https://cursestoneorg.github.io/docs/lua/players</loc>
+  </url>
+  <url>
+    <loc>https://cursestoneorg.github.io/docs/lua/registries</loc>
+  </url>
+  <url>
+    <loc>https://cursestoneorg.github.io/docs/lua/scheduler-commands</loc>
+  </url>
+  <url>
+    <loc>https://cursestoneorg.github.io/docs/lua/worlds</loc>
+  </url>
+  <url>
     <loc>https://cursestoneorg.github.io/docs/native/</loc>
   </url>
   <url>
+    <loc>https://cursestoneorg.github.io/docs/native/c-api</loc>
+  </url>
+  <url>
+    <loc>https://cursestoneorg.github.io/docs/native/events</loc>
+  </url>
+  <url>
+    <loc>https://cursestoneorg.github.io/docs/native/plugin-api</loc>
+  </url>
+  <url>
+    <loc>https://cursestoneorg.github.io/docs/native/registries</loc>
+  </url>
+  <url>
+    <loc>https://cursestoneorg.github.io/docs/native/server-api</loc>
+  </url>
+  <url>
     <loc>https://cursestoneorg.github.io/docs/plugin/</loc>
+  </url>
+  <url>
+    <loc>https://cursestoneorg.github.io/docs/plugin/event-reference</loc>
   </url>
   <url>
     <loc>https://cursestoneorg.github.io/docs/plugin/events</loc>
@@ -44,7 +77,7 @@
   </url>
   <url>
     <loc>https://cursestoneorg.github.io/releases/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://cursestoneorg.github.io/releases/CurseStone-Obsidian-Alpha-v1.0.0/</loc>
@@ -73,5 +106,9 @@
   <url>
     <loc>https://cursestoneorg.github.io/releases/v1.0.3-beta/</loc>
     <lastmod>2026-11-10</lastmod>
+  </url>
+  <url>
+    <loc>https://cursestoneorg.github.io/releases/v2.0.0/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
 </urlset>

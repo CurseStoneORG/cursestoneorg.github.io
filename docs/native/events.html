@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native API: events - CurseStone docs</title>
+<meta name="description" content="Native plugins listen to the same event bus the Lua plugins use, through getServer()-&gt;getEventManager(). Events are typed classes under src/event/ in the...">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/native/events">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/native/events">
+<meta property="og:title" content="Native API: events - CurseStone docs">
+<meta property="og:description" content="Native plugins listen to the same event bus the Lua plugins use, through getServer()-&gt;getEventManager(). Events are typed classes under src/event/ in the...">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=73ccbb750f">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>Native API: events</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li><li><a href="../lua/core.html">Lua API: core</a></li><li><a href="../lua/players.html">Lua API: server and players</a></li><li><a href="../lua/worlds.html">Lua API: worlds and entities</a></li><li><a href="../lua/scheduler-commands.html">Lua API: scheduler and commands</a></li><li><a href="../lua/registries.html">Lua API: registries</a></li><li><a href="../plugin/event-reference.html">Event reference</a></li><li><a href="../native/plugin-api.html">Native API: plugin</a></li><li><a href="../native/server-api.html">Native API: server</a></li><li><a href="../native/registries.html">Native API: registries</a></li><li><a href="../native/events.html" aria-current="page">Native API: events</a></li><li><a href="../native/c-api.html">Native API: C ABI</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li><li><a href="../lua/core.html">Lua API: core</a></li><li><a href="../lua/players.html">Lua API: server and players</a></li><li><a href="../lua/worlds.html">Lua API: worlds and entities</a></li><li><a href="../lua/scheduler-commands.html">Lua API: scheduler and commands</a></li><li><a href="../lua/registries.html">Lua API: registries</a></li><li><a href="../plugin/event-reference.html">Event reference</a></li><li><a href="../native/plugin-api.html">Native API: plugin</a></li><li><a href="../native/server-api.html">Native API: server</a></li><li><a href="../native/registries.html">Native API: registries</a></li><li><a href="../native/events.html" aria-current="page">Native API: events</a></li><li><a href="../native/c-api.html">Native API: C ABI</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Plugins</p><h1>Native API: events</h1>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#listening">Listening</a></li><li><a href="#priorities">Priorities</a></li><li><a href="#cancellation">Cancellation</a></li><li><a href="#firing-events">Firing events</a></li></ul></nav>
+<p>Native plugins listen to the same event bus the Lua plugins use, through <code>getServer()-&gt;getEventManager()</code>. Events are typed classes under <code>src/event/</code> in the software repository; the listener receives a reference to the concrete class, so every field is readable and writable where the event allows it. See <a href="../plugin/events.html">Events</a> for the shared rules — priorities, cancellation and the event reference.</p>
+<h2 id="listening">Listening</h2>
+<pre tabindex="0"><code>#include "event/EventManager.h"
+#include "event/block/BlockBreakEvent.h"
+
+bool MyPlugin::onEnable() {
+    getServer()-&gt;getEventManager()-&gt;listen&lt;cursestone::event::block::BlockBreakEvent&gt;(
+        this,
+        [](cursestone::event::block::BlockBreakEvent&amp; e) {
+            if (e.player &amp;&amp; e.player-&gt;getPosition().x &lt; 0) {
+                e.setCancelled();
+            }
+        },
+        cursestone::event::EventPriority::HIGH);
+    return true;
+}</code></pre>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>listen&lt;EventT&gt;(owner, handler, priority, ignoreCancelled)</code></td><td>Registers the handler for the event type and returns a registration id. <code>owner</code> is an opaque tag, usually <code>this</code>. <code>ignoreCancelled</code> keeps cancelled events away from the handler.</td></tr><tr><td><code>unlisten&lt;EventT&gt;(id)</code></td><td>Removes one registration by id.</td></tr><tr><td><code>unlistenAll(owner)</code></td><td>Removes every registration of the owner.</td></tr><tr><td><code>listenerCount&lt;EventT&gt;()</code></td><td>How many listeners are registered for the type.</td></tr></tbody></table></div>
+<p>Listeners of a disabled plugin are removed automatically; <code>onDisable</code> only needs <code>unlistenAll</code> for handlers the plugin registered with owners other than itself.</p>
+<h2 id="priorities">Priorities</h2>
+<p><code>EventPriority</code> orders the handlers of one event: <code>LOWEST</code>, <code>LOW</code>, <code>NORMAL</code> (the default), <code>HIGH</code>, <code>HIGHEST</code> and <code>MONITOR</code>. Lower priorities run first, so higher ones have the last word on the outcome; <code>MONITOR</code> runs last and observes only.</p>
+<h2 id="cancellation">Cancellation</h2>
+<p>A class deriving from <code>Cancellable</code> carries <code>setCancelled()</code> and <code>isCancelled()</code>. The full cancellable and non-cancellable split per event is on <a href="../plugin/event-reference.html">Event reference</a>.</p>
+<h2 id="firing-events">Firing events</h2>
+<pre tabindex="0"><code>auto event = getServer()-&gt;getEventManager()-&gt;fire&lt;cursestone::event::player::PlayerChatEvent&gt;(
+    player, message);
+if (event.isCancelled()) {
+    return;
+}
+server.broadcast(event.message);</code></pre>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>call(event)</code></td><td>Dispatches a constructed event to every listener in priority order.</td></tr><tr><td><code>fire&lt;EventT&gt;(args...)</code></td><td>Constructs the event, dispatches it and returns it by value, so the caller reads back the listeners' changes.</td></tr></tbody></table></div>
+<div class="pager"><a class="prev" href="../native/registries.html"><span>Previous</span>Native API: registries</a><a class="next" href="../native/c-api.html"><span>Next</span>Native API: C ABI</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

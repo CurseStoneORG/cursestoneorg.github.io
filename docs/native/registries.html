@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native API: registries - CurseStone docs</title>
+<meta name="description" content="Every call takes the registering cs::Plugin*. Entity types, effects, generators, commands and packet-hook arming are retired when the plugin is disabled or...">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/native/registries">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/native/registries">
+<meta property="og:title" content="Native API: registries - CurseStone docs">
+<meta property="og:description" content="Every call takes the registering cs::Plugin*. Entity types, effects, generators, commands and packet-hook arming are retired when the plugin is disabled or...">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=73ccbb750f">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>Native API: registries</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li><li><a href="../lua/core.html">Lua API: core</a></li><li><a href="../lua/players.html">Lua API: server and players</a></li><li><a href="../lua/worlds.html">Lua API: worlds and entities</a></li><li><a href="../lua/scheduler-commands.html">Lua API: scheduler and commands</a></li><li><a href="../lua/registries.html">Lua API: registries</a></li><li><a href="../plugin/event-reference.html">Event reference</a></li><li><a href="../native/plugin-api.html">Native API: plugin</a></li><li><a href="../native/server-api.html">Native API: server</a></li><li><a href="../native/registries.html" aria-current="page">Native API: registries</a></li><li><a href="../native/events.html">Native API: events</a></li><li><a href="../native/c-api.html">Native API: C ABI</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li><li><a href="../lua/core.html">Lua API: core</a></li><li><a href="../lua/players.html">Lua API: server and players</a></li><li><a href="../lua/worlds.html">Lua API: worlds and entities</a></li><li><a href="../lua/scheduler-commands.html">Lua API: scheduler and commands</a></li><li><a href="../lua/registries.html">Lua API: registries</a></li><li><a href="../plugin/event-reference.html">Event reference</a></li><li><a href="../native/plugin-api.html">Native API: plugin</a></li><li><a href="../native/server-api.html">Native API: server</a></li><li><a href="../native/registries.html" aria-current="page">Native API: registries</a></li><li><a href="../native/events.html">Native API: events</a></li><li><a href="../native/c-api.html">Native API: C ABI</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Plugins</p><h1>Native API: registries</h1>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#entities">Entities</a></li><li><a href="#items-blocks-recipes-and-generators">Items, blocks, recipes and generators</a></li><li><a href="#commands">Commands</a></li><li><a href="#packet-hooks">Packet hooks</a></li><li><a href="#cross-plugin-services">Cross-plugin services</a></li></ul></nav>
+<p><code>cs::registries</code>, declared in <code>cursestone/Registries.h</code>, is the surface that adds content the server does not ship: entity types, items, blocks, commands, recipes, generators and effects. The core consults every registry as it runs: entity lookups resolve plugin types, the generator registry feeds <code>Server::loadWorld</code>, crafting matches plugin recipes, and <code>Item::get</code> and <code>Block::get</code> answer with plugin registrations.</p>
+<p>Every call takes the registering <code>cs::Plugin*</code>. Entity types, effects, generators, commands and packet-hook arming are retired when the plugin is disabled or reloaded; item and block ids survive a reload, first match wins.</p>
+<h2 id="entities">Entities</h2>
+<pre tabindex="0"><code>#include "cursestone/Registries.h"
+
+bool ok = cs::registries::registerEntityType(
+    this, 1200, "guard", {"castle_guard"}, 30.0f);</code></pre>
+<div class="table"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>registerEntityType(plugin, id, name, aliases, maxHealth)</code></td><td>Registers a mob type. <code>false</code> when the id, the name or an alias collides with a built-in or another plugin's registration.</td></tr><tr><td><code>registerEntityType(plugin, id, name, aliases, maxHealth, factory, kind)</code></td><td>Registers a plugin-built type: every spawn of <code>id</code> constructs through <code>factory</code> and the body is presented on the wire with <code>kind</code>. The factory type despawns all its live entities when the plugin disables.</td></tr></tbody></table></div>
+<p><code>EntityFactory</code> is <code>std::function&lt;std::shared_ptr&lt;Entity&gt;(World*)&gt;</code>; the plugin owns the subclass, the core owns the spawn, damage and despawn flow. <code>EntityWireKind</code> picks how the client sees the body: <code>Mob</code> rides the plain add-entity shape, <code>HumanNpc</code> rides the player-list face and renders as a nametagged human, <code>Item</code> rides the dropped-item shape.</p>
+<h2 id="items-blocks-recipes-and-generators">Items, blocks, recipes and generators</h2>
+<div class="table"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>registerItem(plugin, std::unique_ptr&lt;Item&gt;)</code></td><td>Registers a custom item; <code>Item::get(id)</code> answers from then on.</td></tr><tr><td><code>registerBlock(plugin, std::unique_ptr&lt;Block&gt;)</code></td><td>Registers a custom block; <code>Block::get(id)</code> answers from then on.</td></tr><tr><td><code>registerRecipe(plugin, std::unique_ptr&lt;Recipe&gt;)</code></td><td>Appends a crafting recipe to every match call.</td></tr><tr><td><code>registerGenerator(plugin, name, factory)</code></td><td>Registers a world generator name for <code>Server::loadWorld</code>. <code>GeneratorFactory</code> builds one fresh generator per call.</td></tr><tr><td><code>registerEffect(plugin, id, name)</code></td><td>Registers a custom effect id; the vanilla ids stay reserved.</td></tr><tr><td><code>isValidEffectId(id)</code></td><td>True for the vanilla ids and every registered custom id.</td></tr></tbody></table></div>
+<h2 id="commands">Commands</h2>
+<pre tabindex="0"><code>cs::registries::registerCommand(this, std::make_unique&lt;MyCommand&gt;());</code></pre>
+<p>The command is a <code>cursestone::Command</code> subclass. The core wraps it so <code>/plugins reload</code> and shutdown remove it before the plugin library closes. Registration fails when the map is missing or the name is taken.</p>
+<h2 id="packet-hooks">Packet hooks</h2>
+<div class="table"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>enablePacketHooks(plugin)</code></td><td>Opts the plugin into the <code>PacketReceive</code> and <code>PacketSend</code> events. Refused while the operator has not enabled <code>settings.plugin-packet-hooks</code> in <code>cursestone.yml</code>; undone when the plugin disables.</td></tr><tr><td><code>packetHooksArmed()</code></td><td>Whether the flag is currently enabled.</td></tr></tbody></table></div>
+<p>See <a href="../plugin/events.html">Events</a> for the listener side.</p>
+<h2 id="cross-plugin-services">Cross-plugin services</h2>
+<p>A plugin can export a named service that any other plugin looks up: a type-erased <code>shared_ptr</code> the caller casts.</p>
+<pre tabindex="0"><code>cs::registries::registerService(this, "economy", std::make_shared&lt;EconomyService&gt;());
+
+auto economy = cs::registries::getServiceAs&lt;EconomyService&gt;("economy");
+if (economy) {
+    economy-&gt;deposit(player, 100);
+}</code></pre>
+<div class="table"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>registerService(plugin, name, service)</code></td><td>Exports the service; <code>false</code> when the name is taken, case-insensitive.</td></tr><tr><td><code>getService(name)</code></td><td>The type-erased service, or null when no plugin exports it. Services die with their owning plugin.</td></tr><tr><td><code>getServiceAs&lt;T&gt;(name)</code></td><td><code>getService</code> plus the cast, null when absent.</td></tr></tbody></table></div>
+<div class="pager"><a class="prev" href="../native/server-api.html"><span>Previous</span>Native API: server</a><a class="next" href="../native/events.html"><span>Next</span>Native API: events</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

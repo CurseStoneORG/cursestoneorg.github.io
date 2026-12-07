@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lua API: scheduler and commands - CurseStone docs</title>
+<meta name="description" content="The scheduler runs tasks on the main server thread, and the commands global registers chat commands and aliases. Both are documented here because plugins...">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/lua/scheduler-commands">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/lua/scheduler-commands">
+<meta property="og:title" content="Lua API: scheduler and commands - CurseStone docs">
+<meta property="og:description" content="The scheduler runs tasks on the main server thread, and the commands global registers chat commands and aliases. Both are documented here because plugins...">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=73ccbb750f">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>Lua API: scheduler and commands</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li><li><a href="../lua/core.html">Lua API: core</a></li><li><a href="../lua/players.html">Lua API: server and players</a></li><li><a href="../lua/worlds.html">Lua API: worlds and entities</a></li><li><a href="../lua/scheduler-commands.html" aria-current="page">Lua API: scheduler and commands</a></li><li><a href="../lua/registries.html">Lua API: registries</a></li><li><a href="../plugin/event-reference.html">Event reference</a></li><li><a href="../native/plugin-api.html">Native API: plugin</a></li><li><a href="../native/server-api.html">Native API: server</a></li><li><a href="../native/registries.html">Native API: registries</a></li><li><a href="../native/events.html">Native API: events</a></li><li><a href="../native/c-api.html">Native API: C ABI</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li><li><a href="../lua/core.html">Lua API: core</a></li><li><a href="../lua/players.html">Lua API: server and players</a></li><li><a href="../lua/worlds.html">Lua API: worlds and entities</a></li><li><a href="../lua/scheduler-commands.html" aria-current="page">Lua API: scheduler and commands</a></li><li><a href="../lua/registries.html">Lua API: registries</a></li><li><a href="../plugin/event-reference.html">Event reference</a></li><li><a href="../native/plugin-api.html">Native API: plugin</a></li><li><a href="../native/server-api.html">Native API: server</a></li><li><a href="../native/registries.html">Native API: registries</a></li><li><a href="../native/events.html">Native API: events</a></li><li><a href="../native/c-api.html">Native API: C ABI</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Plugins</p><h1>Lua API: scheduler and commands</h1>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#scheduler">scheduler</a></li><li><a href="#commands-register">commands.register</a></li><li><a href="#aliases-and-replies">Aliases and replies</a></li></ul></nav>
+<p>The scheduler runs tasks on the main server thread, and the <code>commands</code> global registers chat commands and aliases. Both are documented here because plugins use them together: a command collects the input, the scheduler spreads the work over ticks.</p>
+<h2 id="scheduler">scheduler</h2>
+<div class="table"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>scheduler.later(ticks, fn)</code></td><td>Runs <code>fn</code> once after <code>ticks</code> server ticks and returns the task id.</td></tr><tr><td><code>scheduler.every(ticks, fn)</code></td><td>Runs <code>fn</code> every <code>ticks</code> server ticks and returns the task id.</td></tr><tr><td><code>scheduler.cancel(id)</code></td><td>Cancels a task; harmless for an unknown or finished id.</td></tr></tbody></table></div>
+<pre tabindex="0"><code>local id = scheduler.every(20, function()
+    for _, name in ipairs(server.players()) do
+        player.message(name, "Remember to eat")
+    end
+end)
+
+scheduler.later(6000, function()
+    scheduler.cancel(id)
+end)</code></pre>
+<p>Tasks are dropped automatically when the plugin is disabled or reloaded, so <code>onDisable</code> does not need to cancel them.</p>
+<h2 id="commands-register">commands.register</h2>
+<pre tabindex="0"><code>commands.register(name, options, fn)</code></pre>
+<p><code>options</code> is an optional table:</p>
+<div class="table"><table><thead><tr><th>Key</th><th>Description</th></tr></thead><tbody><tr><td><code>description</code></td><td>The one-line text <code>/help</code> shows.</td></tr><tr><td><code>usage</code></td><td>The usage line, for example <code>"/home &lt;name&gt;"</code>.</td></tr><tr><td><code>override</code></td><td><code>true</code> takes over an existing command, including a built-in one; the original returns when the plugin is disabled or reloaded.</td></tr><tr><td><code>permission</code></td><td>Who may run it: <code>"default"</code>, <code>"all"</code>, <code>"public"</code> or no key means everyone; <code>"op"</code> or <code>"admin"</code> means operators and the console; any other string is a custom node that operators, the console and players granted through <code>player.setPermission</code> hold.</td></tr></tbody></table></div>
+<p>The callback receives two arguments: <code>sender</code>, a table with <code>name</code>, <code>isConsole</code> and <code>isOp</code>, and <code>args</code>, the list of typed argument strings without the command name. Returns <code>true</code> when registered, <code>false</code> when the name was taken.</p>
+<pre tabindex="0"><code>commands.register("heal", {
+    description = "Heal yourself",
+    usage = "/heal",
+    permission = "op",
+}, function(sender, args)
+    player.setHealth(sender.name, 20)
+    commands.reply(sender, "Healed")
+end)
+
+commands.register("goto", { usage = "/goto &lt;player&gt;" }, function(sender, args)
+    local target = args[1]
+    if not target or not server.getPlayer(target) then
+        commands.reply(sender, "Usage: /goto &lt;player&gt;")
+        return
+    end
+    local x, y, z = player.getPosition(target)
+    player.teleport(sender.name, x, y, z)
+end)</code></pre>
+<p>The callback runs on the main thread, one tick after the invocation.</p>
+<h2 id="aliases-and-replies">Aliases and replies</h2>
+<div class="table"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>commands.registerAlias(alias, target)</code></td><td>Typing <code>/alias</code> dispatches <code>/target</code>; <code>target</code> may carry fixed arguments and the typed ones are appended. The target command's permission still gates the call. Returns <code>false</code> when the name was taken, empty or self-targeted.</td></tr><tr><td><code>commands.unregisterAlias(alias)</code></td><td>Removes one alias of this plugin; <code>false</code> when it did not exist. Aliases of the software and of other plugins cannot be dropped from here.</td></tr><tr><td><code>commands.reply(sender, msg)</code></td><td>Answers whoever ran the command: chat for a player, the server log for the console. The <code>sender</code> table comes from the command callback.</td></tr></tbody></table></div>
+<pre tabindex="0"><code>commands.registerAlias("spawn", "tp world spawn")
+commands.registerAlias("gmc", "gamemode 1")</code></pre>
+<p>An alias dies with its plugin, and it may point at a command that a plugin registers later.</p>
+<div class="pager"><a class="prev" href="../lua/worlds.html"><span>Previous</span>Lua API: worlds and entities</a><a class="next" href="../lua/registries.html"><span>Next</span>Lua API: registries</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

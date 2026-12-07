@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native API: plugin - CurseStone docs</title>
+<meta name="description" content="A native plugin subclasses cs::Plugin from cursestone/Plugin.h, overrides the hooks it needs and stamps its metadata with the CS_PLUGIN macro. See Native...">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/docs/native/plugin-api">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/docs/native/plugin-api">
+<meta property="og:title" content="Native API: plugin - CurseStone docs">
+<meta property="og:description" content="A native plugin subclasses cs::Plugin from cursestone/Plugin.h, overrides the hooks it needs and stamps its metadata with the CS_PLUGIN macro. See Native...">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=73ccbb750f">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../releases/index.html">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<details class="docs-menu"><summary>Docs menu<span>Native API: plugin</span></summary>
+<div class="menu-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li><li><a href="../lua/core.html">Lua API: core</a></li><li><a href="../lua/players.html">Lua API: server and players</a></li><li><a href="../lua/worlds.html">Lua API: worlds and entities</a></li><li><a href="../lua/scheduler-commands.html">Lua API: scheduler and commands</a></li><li><a href="../lua/registries.html">Lua API: registries</a></li><li><a href="../plugin/event-reference.html">Event reference</a></li><li><a href="../native/plugin-api.html" aria-current="page">Native API: plugin</a></li><li><a href="../native/server-api.html">Native API: server</a></li><li><a href="../native/registries.html">Native API: registries</a></li><li><a href="../native/events.html">Native API: events</a></li><li><a href="../native/c-api.html">Native API: C ABI</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></details>
+<div class="docs">
+<nav class="sidebar" aria-label="Documentation"><div class="sidebar-in"><h2>Server</h2><ul><li><a href="../index.html">Installation</a></li><li><a href="../server/first-start.html">First start</a></li><li><a href="../server/configuration.html">Configuration</a></li><li><a href="../server/commands.html">Commands</a></li><li><a href="../server/worlds.html">Worlds</a></li><li><a href="../server/diagnostics.html">Diagnostics</a></li></ul><h2>Plugins</h2><ul><li><a href="../plugin/index.html">Overview</a></li><li><a href="../lua/index.html">Lua plugins</a></li><li><a href="../native/index.html">Native plugins</a></li><li><a href="../plugin/events.html">Events</a></li><li><a href="../lua/core.html">Lua API: core</a></li><li><a href="../lua/players.html">Lua API: server and players</a></li><li><a href="../lua/worlds.html">Lua API: worlds and entities</a></li><li><a href="../lua/scheduler-commands.html">Lua API: scheduler and commands</a></li><li><a href="../lua/registries.html">Lua API: registries</a></li><li><a href="../plugin/event-reference.html">Event reference</a></li><li><a href="../native/plugin-api.html" aria-current="page">Native API: plugin</a></li><li><a href="../native/server-api.html">Native API: server</a></li><li><a href="../native/registries.html">Native API: registries</a></li><li><a href="../native/events.html">Native API: events</a></li><li><a href="../native/c-api.html">Native API: C ABI</a></li></ul><h2>Project</h2><ul><li><a href="../project/architecture.html">Architecture</a></li><li><a href="../project/contributing.html">Contributing</a></li><li><a href="../project/changelog.html">Changelog</a></li></ul></div></nav>
+<main class="doc"><p class="crumb">Plugins</p><h1>Native API: plugin</h1>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#lifecycle">Lifecycle</a></li><li><a href="#registration-macros">Registration macros</a></li><li><a href="#accessors">Accessors</a></li><li><a href="#logger">Logger</a></li><li><a href="#config">Config</a></li><li><a href="#load-checks">Load checks</a></li></ul></nav>
+<p>A native plugin subclasses <code>cs::Plugin</code> from <code>cursestone/Plugin.h</code>, overrides the hooks it needs and stamps its metadata with the <code>CS_PLUGIN</code> macro. See <a href="../native/index.html">Native plugins</a> for the build; this page is the class contract.</p>
+<h2 id="lifecycle">Lifecycle</h2>
+<div class="table"><table><thead><tr><th>Hook</th><th>Runs when</th><th>Return value</th></tr></thead><tbody><tr><td><code>bool onLoad()</code></td><td>Once after the library loads, before any enable. The descriptor is read and the server pointer is valid.</td><td><code>false</code> discards the plugin.</td></tr><tr><td><code>bool onEnable()</code></td><td>After every <code>onLoad</code> ran, dependencies first.</td><td><code>false</code> disables and discards the plugin.</td></tr><tr><td><code>void onDisable()</code></td><td>Before the library unloads: on <code>/plugins reload</code> and on shutdown. Undo here what <code>onEnable</code> did.</td><td>Nothing.</td></tr></tbody></table></div>
+<p>Everything runs on the main server thread. Hooks run in dependency order: a plugin with <code>depend</code> entries sees every dependency enabled before its own <code>onLoad</code>. A hook that throws is caught and logged; the server never unwinds.</p>
+<p>Registrations are cleaned up for the plugin where the core tracks them: listeners, tasks, commands, registry entries and packet-hook arming die with the plugin on disable. Anything the plugin allocated itself is its own to release.</p>
+<h2 id="registration-macros">Registration macros</h2>
+<pre tabindex="0"><code>CS_PLUGIN(MyPlugin, "MyPlugin", "1.0.0", "You")</code></pre>
+<pre tabindex="0"><code>CS_PLUGIN_DEPENDS(Economy, "Economy", "2.1.0", "You",
+                  ("Teleport", "Bank"),   // hard dependencies
+                  ("ChatChannels"),       // soft dependencies
+                  ("Motd"))               // loads after Economy</code></pre>
+<p><code>CS_PLUGIN_DEPENDS</code> carries the three dependency lists as parenthesized groups, so one argument can hold several names. Hard dependencies must exist and load first; soft dependencies and <code>loadBefore</code> only order loading when the named plugin is present. Names are matched case-insensitively, and cycles are refused. Both macros export the two entry symbols the server looks up after loading the library.</p>
+<h2 id="accessors">Accessors</h2>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>getServer()</code></td><td>The live <code>cs::Server</code> facade, valid for the whole plugin lifetime.</td></tr><tr><td><code>getLogger()</code></td><td>The plugin's own logger.</td></tr><tr><td><code>getConfig()</code></td><td>The plugin's <code>config.yml</code>.</td></tr><tr><td><code>getDataFolder()</code></td><td>The plugin's private folder, <code>data_pl/&lt;plugin&gt;</code>.</td></tr><tr><td><code>getName()</code></td><td>The descriptor name; the file stem when it was left empty.</td></tr><tr><td><code>getVersion()</code></td><td>The descriptor version, empty when unset.</td></tr><tr><td><code>getAuthor()</code></td><td>The descriptor author, empty when unset.</td></tr><tr><td><code>isEnabled()</code></td><td>True between a successful <code>onEnable</code> and <code>onDisable</code>.</td></tr></tbody></table></div>
+<h2 id="logger">Logger</h2>
+<pre tabindex="0"><code>getLogger().info("loaded %d worlds", count);
+getLogger().warn("config key %s is missing", key);
+getLogger().debug("tick cost %.2f ms", ms);</code></pre>
+<p><code>info</code>, <code>warn</code>, <code>error</code> and <code>debug</code> are printf-style; every line carries the <code>[&lt;plugin name&gt;]</code> prefix and goes to the console and the log. <code>debug</code> is visible only with <code>settings.debug-mode</code> enabled, see <a href="../server/diagnostics.html">Diagnostics</a>.</p>
+<h2 id="config">Config</h2>
+<p>The config is a flat <code>key: value</code> file created on demand inside the data folder. Keys are plain strings: no nesting and no lists; a plugin that needs structure writes its own files inside <code>getDataFolder()</code>. Values are stored verbatim and the typed getters parse per call, so a hand-written <code>"true"</code>, <code>"1"</code> or <code>"on"</code> reads back through any getter.</p>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>get(key, def)</code></td><td>String value, or the default when absent.</td></tr><tr><td><code>getInt(key, def)</code></td><td>Integer value, or the default when absent or unparsable.</td></tr><tr><td><code>getBool(key, def)</code></td><td>Boolean value, or the default.</td></tr><tr><td><code>getDouble(key, def)</code></td><td>Floating-point value, or the default.</td></tr><tr><td><code>set(key, value)</code> / <code>setInt</code> / <code>setBool</code> / <code>setDouble</code></td><td>Write a value; nothing persists until <code>save()</code>.</td></tr><tr><td><code>has(key)</code></td><td>Whether the key has a value.</td></tr><tr><td><code>remove(key)</code></td><td>Drops the key; nothing persists until <code>save()</code>.</td></tr><tr><td><code>save()</code></td><td>Writes the values to <code>config.yml</code>, keys sorted.</td></tr><tr><td><code>reload()</code></td><td>Re-reads the file and discards unsaved changes.</td></tr></tbody></table></div>
+<h2 id="load-checks">Load checks</h2>
+<p>The server looks up the entry symbols right after loading the library and refuses a file that has none of them with the <code>E1008</code> diagnostic. The <code>api</code> claim in the descriptor is checked with semantic-versioning rules against the server: the major must match and the minor must not be newer, otherwise the load is refused with <code>E1002</code>. A descriptor without a claim counts as built against the running server. See <a href="../native/index.html">Native plugins</a> for the platform rules.</p>
+<div class="pager"><a class="prev" href="../plugin/event-reference.html"><span>Previous</span>Event reference</a><a class="next" href="../native/server-api.html"><span>Next</span>Native API: server</a></div>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>
