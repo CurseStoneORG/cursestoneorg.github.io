@@ -34,4 +34,4 @@ Native plugins run inside the server process and are not sandboxed. Install only
 
 ## Packet hooks
 
-Plugins can read and react to network packets through the optional receive and send hooks. They are off by default: enable `settings.plugin-packet-hooks` in `cursestone.yml`, and each plugin must also opt in at runtime.
+Native plugins can read and react to network packets through the optional receive and send hooks. They are off by default: enable `settings.plugin-packet-hooks` in `cursestone.yml`, and each plugin must also opt in at runtime.
