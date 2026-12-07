@@ -58,22 +58,18 @@ Global functions named `onEnable` and `onDisable` are used when the returned tab
 
 ## The API
 
-The API is exposed as global tables. A call uses a dot, for example `log.info("message")`.
+The API is exposed as global tables. A call on a global uses a dot, for example `log.info("message")`; a call on a handle uses a colon, for example `world:setBlock(x, y, z, id)`. The surface is documented per area:
 
-| Global | Functions |
+| Page | Globals |
 | --- | --- |
-| `log` | `info`, `warn`, `error` |
-| `server` | `broadcast`, `players`, `getPlayer`, `worlds`, `getWorld`, `defaultWorld`, `loadWorld`, `unloadWorld`, `isWorldLoaded` |
-| `player` | `message`, `tip`, `popup`, `kick`, `teleport`, `teleportWorld`, `getWorld`, `isOp`, `getHealth`, `setHealth`, `setPermission`, `hasPermission`, `giveItem`, `getHeldItem`, `setNameTag`, `getNameTag`, `setDisplayName`, `getDisplayName`, `getPosition`, `getRotation`, `setRotation`, `setMotion`, `playSound`, `kill` |
-| `scheduler` | `later`, `every`, `cancel` |
-| `events` | `on`, `fire` |
-| `commands` | `register`, `registerAlias`, `unregisterAlias`, `reply` |
-| `registries` | Registration of custom entities, items and more. Trusted plugins only. |
-| `plugin` | `include`, `getResource`, `saveResource`, `listResources` |
-| `data` | `read`, `write`, `exists`, `delete`, `list`, `loadYml`, `saveYml`, `loadJson`, `saveJson` |
-| `sounds` | `list`, the catalog of playable sounds. |
+| [Core: log, plugin and data](@lua-core) | `log`, `plugin`, `import`, `data` |
+| [Server and players](@lua-players) | `server`, `player`, the player handle |
+| [Worlds and entities](@lua-worlds) | world handles, `sounds` |
+| [Scheduler and commands](@lua-scheduler-commands) | `scheduler`, `commands` |
+| [Registries](@lua-registries) | `registries` |
+| [Events](@events) | `events` |
 
-Every function carries a capability, either sandbox or trusted. Trusted functions are available only to plugins with `trusted: true`. The API descriptor in `src/plugin/api/Descriptor.h` is the single source of truth for the surface, and it also generates the native SDK, so both stay in sync.
+Every function carries a capability, either sandbox or trusted. Trusted functions are available only to plugins with `trusted: true`, and a capability a plugin lacks hides the method. The API descriptor in `src/plugin/api/Descriptor.h` is the single source of truth for the surface, and it also generates the native SDK, so both stay in sync.
 
 ## Sandbox
 
