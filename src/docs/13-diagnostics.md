@@ -6,7 +6,7 @@ CurseStone has several tools to find out why a server is slow, disconnects playe
 
 ## Status
 
-`/status` prints server RAM, TPS, players, plugins and the tick time of each world, including the per-tick cost of the light engine.
+`/status` prints server RAM, TPS, players, plugins, the save pipeline and the tick time of each world, including the per-tick cost of the light engine. Every world line carries its chunk count, its tile-entity count and an entity meter: the live entities broken down into mobs (metered against the world mob cap and colored by fill), items, projectiles, experience orbs, physics bodies, floating text and plugin entities.
 
 ## Workbench
 
