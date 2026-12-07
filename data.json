@@ -5,6 +5,22 @@
     "html_url": "https://github.com/CurseStoneORG/CurseStone/releases/tag/v2.0.0",
     "assets": [
       {
+        "name": "CurseStone-SDK-android-arm64.zip",
+        "browser_download_url": "https://github.com/CurseStoneORG/CurseStone/releases/download/v2.0.0/CurseStone-SDK-android-arm64.zip"
+      },
+      {
+        "name": "CurseStone-SDK-linux-arm64.zip",
+        "browser_download_url": "https://github.com/CurseStoneORG/CurseStone/releases/download/v2.0.0/CurseStone-SDK-linux-arm64.zip"
+      },
+      {
+        "name": "CurseStone-SDK-linux-x86_64.zip",
+        "browser_download_url": "https://github.com/CurseStoneORG/CurseStone/releases/download/v2.0.0/CurseStone-SDK-linux-x86_64.zip"
+      },
+      {
+        "name": "CurseStone-SDK-windows-x86_64.zip",
+        "browser_download_url": "https://github.com/CurseStoneORG/CurseStone/releases/download/v2.0.0/CurseStone-SDK-windows-x86_64.zip"
+      },
+      {
         "name": "CurseStone-v2.0.0-android-arm64.zip",
         "browser_download_url": "https://github.com/CurseStoneORG/CurseStone/releases/download/v2.0.0/CurseStone-v2.0.0-android-arm64.zip"
       },
