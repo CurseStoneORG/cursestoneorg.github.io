@@ -22,7 +22,7 @@ class MyPlugin : public cs::Plugin {
 CS_PLUGIN(MyPlugin, "MyPlugin", "1.0.0", "You")
 ```
 
-The hooks are `onLoad`, `onEnable` and `onDisable`. `CS_PLUGIN` takes the class, the name, the version and the author.
+The hooks are `onLoad`, `onEnable` and `onDisable`. `CS_PLUGIN` takes the class, the name, the version and the author. The full lifecycle and every accessor are on [Native API: plugin](@native-plugin-api); the server facade is on [Native API: server](@native-server-api), the registries on [Native API: registries](@native-registries), the listener API on [Native API: events](@native-events) and the plain-C path on [Native API: C ABI](@native-c-api).
 
 ## Build
 
@@ -36,22 +36,22 @@ Copy the SDK folder anywhere and run its builder:
 Options:
 
 - `-o Name` names the output file.
-- `--hash` (`-Hash` on Windows) prints the ABI hash of the SDK folder.
-- `CXX=` overrides the compiler on Linux and Termux.
+- `CXX=` overrides the compiler on Linux, macOS and Termux.
+- `-Lib path\cursestone-sdk.lib` overrides the Windows import library location.
 
-Then drop the binary into the server's `plugins/` folder, with no manifest.
+Several sources compile in one call: `sh build.sh A.cpp B.cpp -o Combined`. Then drop the binary into the server's `plugins/` folder, with no manifest.
 
 ## What the builders do
 
 - They compile as C++20 with the SDK include directories.
-- They stamp the plugin with the ABI hash, an MD5 over the sorted public headers.
-- On Linux they build a position-independent shared library with hidden visibility and never link against the server: the server executable provides the API when the plugin is loaded.
-- On Windows they build a Release DLL against the import library `lib/cursestone-sdk.lib`.
+- On Linux they build a position-independent shared library with hidden visibility and never link against the server: the server executable provides the API when the plugin is loaded. A split distribution loads `libcursestone-sdk.so.1` globally before any plugin loads.
+- On Windows they build a Release DLL (`/MD` runtime) against the import library `lib/cursestone-sdk.lib`. The import library ships in the SDK folder and next to the server executable; cl.exe comes from the PATH or is located through vswhere, so the builder runs from any prompt.
 
 ## Get the SDK
 
 - It ships in every `CurseStone-SDK-<platform>` release artifact.
 - From a source checkout, run `cmake -B build && cmake --build build --target portable-sdk`. The SDK lands in `build/portable-sdk/`.
+- Or install it: `cmake --install build --prefix MySdk` places the same file set in the prefix.
 
 ## Platforms and compatibility
 
@@ -65,8 +65,10 @@ A plugin that does not match the server is refused at load time instead of crash
 
 | Code | Cause |
 | --- | --- |
-| `E1010` | The plugin was built against headers that differ from the server's. Rebuild it with the SDK of the server version. |
-| `E1011` | On Windows, the plugin was not built in Release with the `/MD` runtime. |
+| `E1002` | The plugin was built for a different plugin API version. Rebuild it with the SDK of the server version. |
+| `E1008` | The file is not a CurseStone plugin: it exports neither the SDK entry symbols nor the C API entry point. |
+
+The API version claim travels in the descriptor the `CS_PLUGIN` macro stamps. The server compares it with semantic-versioning rules: the major must match the server and the minor must not be newer, and a descriptor without a claim counts as built against the running server.
 
 ## Examples
 
