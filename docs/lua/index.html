@@ -16,7 +16,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#05070a">
 <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/style.css?v=73ccbb750f">
+<link rel="stylesheet" href="../../assets/style.css?v=ce479e5c3d">
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
@@ -58,7 +58,7 @@ return M</code></pre>
 <p>Global functions named <code>onEnable</code> and <code>onDisable</code> are used when the returned table does not define them.</p>
 <h2 id="the-api">The API</h2>
 <p>The API is exposed as global tables. A call on a global uses a dot, for example <code>log.info("message")</code>; a call on a handle uses a colon, for example <code>world:setBlock(x, y, z, id)</code>. The surface is documented per area:</p>
-<div class="table"><table><thead><tr><th>Page</th><th>Globals</th></tr></thead><tbody><tr><td><a href="../lua/core.html">Core: log, plugin and data</a></td><td><code>log</code>, <code>plugin</code>, <code>import</code>, <code>data</code></td></tr><tr><td><a href="../lua/players.html">Server and players</a></td><td><code>server</code>, <code>player</code>, the player handle</td></tr><tr><td><a href="../lua/worlds.html">Worlds and entities</a></td><td>world handles, <code>sounds</code></td></tr><tr><td><a href="../lua/scheduler-commands.html">Scheduler and commands</a></td><td><code>scheduler</code>, <code>commands</code></td></tr><tr><td><a href="../lua/registries.html">Registries</a></td><td><code>registries</code></td></tr><tr><td><a href="../plugin/events.html">Events</a></td><td><code>events</code></td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Page</th><th>Globals</th></tr></thead><tbody><tr><td><a href="../lua/core.html">Core: log, plugin and data</a></td><td><code>log</code>, <code>plugin</code>, <code>import</code>, <code>data</code></td></tr><tr><td><a href="../lua/players.html">Server and players</a></td><td><code>server</code>, <code>player</code>, <code>effects</code>, the player handle</td></tr><tr><td><a href="../lua/worlds.html">Worlds and entities</a></td><td>world handles, <code>sounds</code></td></tr><tr><td><a href="../lua/scheduler-commands.html">Scheduler and commands</a></td><td><code>scheduler</code>, <code>commands</code></td></tr><tr><td><a href="../lua/registries.html">Registries</a></td><td><code>registries</code></td></tr><tr><td><a href="../plugin/events.html">Events</a></td><td><code>events</code></td></tr></tbody></table></div>
 <p>Every function carries a capability, either sandbox or trusted. Trusted functions are available only to plugins with <code>trusted: true</code>, and a capability a plugin lacks hides the method. The API descriptor in <code>src/plugin/api/Descriptor.h</code> is the single source of truth for the surface, and it also generates the native SDK, so both stay in sync.</p>
 <h2 id="sandbox">Sandbox</h2>
 <p>A plugin runs sandboxed by default: the <code>io</code>, <code>os</code>, <code>package</code> and <code>debug</code> libraries are closed, and the instruction, time and error limits of <a href="../plugin/index.html">Overview</a> apply. A trusted plugin has none of these restrictions. Mark a plugin as trusted only when you control its code.</p>

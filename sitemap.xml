@@ -77,7 +77,7 @@
   </url>
   <url>
     <loc>https://cursestoneorg.github.io/releases/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://cursestoneorg.github.io/releases/CurseStone-Obsidian-Alpha-v1.0.0/</loc>
@@ -110,5 +110,9 @@
   <url>
     <loc>https://cursestoneorg.github.io/releases/v2.0.0/</loc>
     <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://cursestoneorg.github.io/releases/v2.0.1/</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
 </urlset>

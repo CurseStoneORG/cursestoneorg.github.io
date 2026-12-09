@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Native API: server - CurseStone docs</title>
-<meta name="description" content="Cross-plugin services are registered and looked up through the registries, see Native API: registries.">
+<meta name="description" content="The facade hands out the real cursestone::Player: getAddress(), port(), getPing() and getUniqueId() read the login data and the session round-trip time, 0...">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://cursestoneorg.github.io/docs/native/server-api">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CurseStone">
 <meta property="og:url" content="https://cursestoneorg.github.io/docs/native/server-api">
 <meta property="og:title" content="Native API: server - CurseStone docs">
-<meta property="og:description" content="Cross-plugin services are registered and looked up through the registries, see Native API: registries.">
+<meta property="og:description" content="The facade hands out the real cursestone::Player: getAddress(), port(), getPing() and getUniqueId() read the login data and the session round-trip time, 0...">
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#05070a">
 <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/style.css?v=73ccbb750f">
+<link rel="stylesheet" href="../../assets/style.css?v=ce479e5c3d">
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
@@ -35,12 +35,13 @@
 <h2 id="worlds">Worlds</h2>
 <div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>getDefaultWorld()</code></td><td>The spawn world, or <code>nullptr</code> before boot completes.</td></tr><tr><td><code>getWorlds()</code></td><td>Borrowed pointers to every loaded world.</td></tr><tr><td><code>getWorld(name)</code></td><td>The loaded world with that name, or <code>nullptr</code>.</td></tr><tr><td><code>loadWorld(name, generator, seed)</code></td><td>Loads or creates a world and registers it in the manifest so it reloads after restarts. Returns the world pointer, or <code>nullptr</code> on failure.</td></tr><tr><td><code>unloadWorld(name)</code></td><td>Unloads a world; the players inside move to the default one. <code>false</code> on failure.</td></tr></tbody></table></div>
 <h2 id="players">Players</h2>
-<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>getPlayer(name)</code></td><td>The online player with that exact name, or <code>nullptr</code>.</td></tr><tr><td><code>getOnlinePlayers()</code></td><td>Snapshot of every online player.</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>getPlayer(name)</code></td><td>The online player with that exact name, or <code>nullptr</code>.</td></tr><tr><td><code>getOnlinePlayers()</code></td><td>Snapshot of every online player.</td></tr><tr><td><code>getSkin(name)</code></td><td>The skin pair copied out of the player's own storage: the skin id and the raw RGBA bytes, both by value so the result outlives the call. Both strings empty when no online player answers to the name.</td></tr></tbody></table></div>
+<p>The facade hands out the real <code>cursestone::Player</code>: <code>getAddress()</code>, <code>port()</code>, <code>getPing()</code> and <code>getUniqueId()</code> read the login data and the session round-trip time, <code>0</code> until the first keepalive pong.</p>
 <h2 id="plugins-and-services">Plugins and services</h2>
 <div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>getPlugin(name)</code></td><td>The class-based plugin with that descriptor name, case-sensitive, or <code>nullptr</code>. Lua plugins and C API plugins are not <code>cs::Plugin</code> objects; reach them through <code>getPluginManager()-&gt;find(name)</code>.</td></tr></tbody></table></div>
 <p>Cross-plugin services are registered and looked up through the registries, see <a href="../native/registries.html">Native API: registries</a>.</p>
 <h2 id="misc-surface">Misc surface</h2>
-<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>broadcast(msg)</code></td><td>Chat line to every connected player.</td></tr><tr><td><code>dispatchCommand(line)</code></td><td>Runs <code>"/line"</code> as the console; <code>false</code> when the command failed.</td></tr><tr><td><code>getMotd()</code></td><td>The configured message of the day.</td></tr><tr><td><code>getMaxPlayers()</code></td><td>The configured player limit.</td></tr><tr><td><code>getTps()</code></td><td>Rolling TPS, <code>0..20</code>.</td></tr><tr><td><code>getMspt()</code></td><td>Mean tick cost in milliseconds.</td></tr><tr><td><code>getCurrentTick()</code></td><td>Uptime in server ticks, 20 per second.</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Member</th><th>Description</th></tr></thead><tbody><tr><td><code>broadcast(msg)</code></td><td>Chat line to every connected player.</td></tr><tr><td><code>broadcastTip(msg)</code></td><td>Tip line to every connected player.</td></tr><tr><td><code>broadcastPopup(msg)</code></td><td>Popup line to every connected player.</td></tr><tr><td><code>dispatchCommand(line)</code></td><td>Runs <code>"/line"</code> as the console; <code>false</code> when the command failed.</td></tr><tr><td><code>getIp()</code> / <code>getPort()</code></td><td>The bind address and UDP port the listener accepts on.</td></tr><tr><td><code>getMotd()</code></td><td>The configured message of the day.</td></tr><tr><td><code>getMaxPlayers()</code></td><td>The configured player limit.</td></tr><tr><td><code>getTps()</code></td><td>Rolling TPS, <code>0..20</code>.</td></tr><tr><td><code>getMspt()</code></td><td>Mean tick cost in milliseconds.</td></tr><tr><td><code>getCurrentTick()</code></td><td>Uptime in server ticks, 20 per second.</td></tr><tr><td><code>getDifficulty()</code></td><td>The world difficulty, <code>0</code> peaceful to <code>3</code> hard.</td></tr><tr><td><code>setDifficulty(d)</code></td><td>Sets the difficulty, clamped to <code>0..3</code>, and re-syncs every connected client.</td></tr><tr><td><code>getDefaultGamemode()</code></td><td>The game mode new players spawn into, <code>0</code> survival to <code>3</code> spectator.</td></tr><tr><td><code>shutdown()</code></td><td>Stops the server: players are disconnected and the worlds are saved.</td></tr></tbody></table></div>
 <h2 id="beyond-the-facade">Beyond the facade</h2>
 <p>The facade is thin on purpose: the returned objects are the real core classes, and their public members are exported with <code>CS_API</code> visibility. A plugin that includes a core header — <code>cursestone/core/world/World.h</code> for example — calls those members directly, which is the supported way to reach deeper surface. The SDK ships that mirror in <code>include/cursestone/core/</code>.</p>
 <div class="pager"><a class="prev" href="../native/plugin-api.html"><span>Previous</span>Native API: plugin</a><a class="next" href="../native/registries.html"><span>Next</span>Native API: registries</a></div>

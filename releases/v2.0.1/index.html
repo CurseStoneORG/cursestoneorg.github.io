@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>v2.0.1 - CurseStone releases</title>
+<meta name="description" content="Changes since v2.0.0.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cursestoneorg.github.io/releases/v2.0.1/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CurseStone">
+<meta property="og:url" content="https://cursestoneorg.github.io/releases/v2.0.1/">
+<meta property="og:title" content="v2.0.1 - CurseStone releases">
+<meta property="og:description" content="Changes since v2.0.0.">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=ce479e5c3d">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="../../index.html" aria-label="CurseStone home"><img class="" src="../../assets/logo.svg" alt="CurseStone"><span>CurseStone</span></a>
+<nav aria-label="Main"><a href="../../docs/index.html">Docs</a><a href="../../releases/index.html" aria-current="page">Releases</a><a href="https://github.com/CurseStoneORG/CurseStone">GitHub</a><a href="https://discord.gg/h6TXynYC8p">Discord</a></nav>
+</div></header>
+<main class="home">
+<div class="hero"><div class="hero-text"><h1>v2.0.1</h1>
+<p class="lead">Published on 9 December 2026 </p>
+<div class="buttons"><a class="button primary" href="https://github.com/CurseStoneORG/CurseStone/releases/tag/v2.0.1">View on GitHub</a>
+<a class="button" href="../index.html">All releases</a></div></div></div>
+<section><h2>Notes</h2><h2 id="cursestone-api-v2-0-1-release">CurseStone API v2.0.1 Release</h2>
+<p>Changes since v2.0.0.</p>
+<h4 id="added">Added</h4>
+<ul><li>The Source RCON remote console: a TCP listener speaking the Source RCON protocol — length-framed packets, one password authentication answered with an auth response and compared in constant time, exec-command handling dispatched on the main thread through the sync scheduler with the command output captured for the response, a receive timeout that drops silent peers after an idle window, and a cap on concurrent sessions.</li><li>The <code>rcon.enabled</code>, <code>rcon.port</code> and <code>rcon.password</code> settings in <code>server.properties</code> (missing keys are appended to existing files by the completion pass): the console starts only when enabled with a password set — an empty password keeps it off with a warning, an out-of-range port warns and skips it, and a bind failure disables the console instead of aborting the boot.</li><li>The effects plugin API: the <code>cs::effects</code> catalog with a validated effect factory in the C++ SDK, and the Lua <code>effects</code> surface with the catalog (<code>effects.list</code>, <code>effects.get</code>) plus effect control over players and entities — <code>player.addEffect</code>/<code>removeEffect</code>/<code>hasEffect</code>/<code>getEffect</code>/<code>getEffects</code>/<code>clearEffects</code> and the matching <code>world:addEntityEffect</code>/<code>removeEntityEffect</code>/<code>hasEntityEffect</code>/<code>getEntityEffect</code>/<code>getEntityEffects</code>/<code>clearEntityEffects</code> rows, backed by mob effect removal and snapshot queries on <code>World</code>.</li><li>The effect events: <code>EntityEffectEvent</code> exposed to Lua as the cancellable <code>EntityEffect</code> event, <code>EntityEffectRemoveEvent</code> on removal, the events also firing for world mobs, and the result of <code>Living::addEffect</code>/<code>World::addMobEffect</code> reported to the caller.</li><li>The player skin lookup on the plugin API: <code>cs::Server::getSkin(name)</code> copies the skin pair out of the live player as a value that outlives the call, and <code>player.getSkin</code> returns <code>{ id, data }</code> with the RGBA blob byte-exact inside a Lua string (nil when the name is not online).</li><li>Player identity and latency on the plugin API: <code>getPing()</code> reads the session RTT through a race-free publish channel and answers 0 until the first keepalive pong, <code>getUniqueId()</code> hands out the login UUID, <code>player.getAddress</code>/<code>getPort</code>/<code>getPing</code>/<code>getUniqueId</code> expose the identity block from Lua (nil for an offline name), and the handle <code>server.getPlayer()</code> returns carries <code>address</code>, <code>port</code>, <code>ping</code> and <code>uniqueId</code> on the same login data.</li><li>Server info on the plugin API: the <code>cs::Server</code> facade gains <code>getIp()</code>/<code>getPort()</code> next to the MOTD/max-players accessors plus <code>broadcastTip()</code>/<code>broadcastPopup()</code> over the thread-safe player snapshot, and the Lua <code>server</code> table exposes <code>ip</code>, <code>port</code>, <code>motd</code>, <code>maxPlayers</code>, <code>tps</code>, <code>mspt</code> and <code>currentTick</code>.</li><li>Console control from plugins: <code>server.dispatchCommand</code> runs a command through the real command map on the main thread; <code>server.shutdown()</code> rides the deferred path the <code>/stop</code> command uses so a plugin can call it mid-tick; <code>server.getDifficulty</code>/<code>setDifficulty</code> (the change clamps the value and pushes a SetDifficultyPacket to every connected client) and <code>server.getDefaultGamemode</code> complete the control surface, and <code>server.plugins</code> lists the loaded plugins (name, author, version, kind, enabled).</li><li>The gamemode switch from plugins: <code>player.getGamemode</code>/<code>player.setGamemode</code> wrap the internal gamemode change and fire the cancellable <code>PlayerGamemodeChangeEvent</code> exactly like the <code>/gamemode</code> command.</li><li>Tip, popup and kick on the player handle: the handles from <code>server.getPlayer()</code> reach the same <code>tip</code>/<code>popup</code>/<code>kick</code> control surface the name-keyed Lua API has.</li></ul>
+<h4 id="fixed">Fixed</h4>
+<ul><li>Player skins stored an empty <code>Skin/Data</code> tag on every save: the blob is binary RGBA that usually starts on a transparent pixel, so copying it through the NUL-terminated string path cut it at the first 0x00 byte; the save path now carries the exact bytes through the length-based tag constructor.</li><li>Entity skins were truncated the same way across the Lua bindings (<code>getEntitySkin</code>/<code>setEntitySkin</code> cut the RGBA data at its first 0x00 byte); both sides now push and read the value with its explicit length.</li><li>The Lua effects surface failed to link on some platforms (the world bridge symbol was declared outside its defining namespace).</li></ul>
+<h4 id="notes">Notes</h4>
+<ul><li>Compared against v2.0.0.</li><li>One version system: the CurseStone release version is the plugin API version — CurseStone API 2.0.1. Plugins built against the 2.0.0 headers refuse to load until rebuilt against the 2.0.1 SDK.</li><li>The remote console is opt-in: it stays off until <code>rcon.enabled=true</code> with a non-empty <code>rcon.password</code> in <code>server.properties</code>.</li><li>Target client: Minecraft: Pocket Edition 0.15.x.</li><li>Network protocol: 84.</li><li>CurseStone is server software and does not implement every vanilla Minecraft mechanic.</li><li>Some features may require additional in-game testing to verify complete client compatibility.</li></ul></section>
+<section><h2>Downloads</h2><div class="table"><table><thead><tr><th>File</th><th>Size</th><th>Downloads</th></tr></thead><tbody><tr><td><a href="https://github.com/CurseStoneORG/CurseStone/releases/download/v2.0.1/CurseStone-v2.0.1-android-arm64.zip">CurseStone-v2.0.1-android-arm64.zip</a></td><td>19.3 MB</td><td>0</td></tr><tr><td><a href="https://github.com/CurseStoneORG/CurseStone/releases/download/v2.0.1/CurseStone-v2.0.1-linux-arm64.zip">CurseStone-v2.0.1-linux-arm64.zip</a></td><td>45.1 MB</td><td>0</td></tr><tr><td><a href="https://github.com/CurseStoneORG/CurseStone/releases/download/v2.0.1/CurseStone-v2.0.1-linux-x86_64.zip">CurseStone-v2.0.1-linux-x86_64.zip</a></td><td>46.8 MB</td><td>0</td></tr><tr><td><a href="https://github.com/CurseStoneORG/CurseStone/releases/download/v2.0.1/CurseStone-v2.0.1-windows-x86_64.zip">CurseStone-v2.0.1-windows-x86_64.zip</a></td><td>450 KB</td><td>0</td></tr></tbody></table></div></section>
+</main>
+<footer class="footer"><div class="footer-in">
+<p>Questions and bug reports on <a href="https://github.com/CurseStoneORG/CurseStone/issues">GitHub</a> or <a href="https://discord.gg/h6TXynYC8p">Discord</a>. CurseStone is licensed under the
+<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL-3.0-or-later</a>. Not affiliated with Mojang or Microsoft.
+All brands and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

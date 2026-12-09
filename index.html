@@ -17,7 +17,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#05070a">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css?v=73ccbb750f">
+<link rel="stylesheet" href="assets/style.css?v=ce479e5c3d">
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
@@ -42,6 +42,8 @@
 </div>
 </div>
 <img class="hero-logo" src="assets/logo.svg" alt="CurseStone">
+</div>
+
 <div class="get">
 <div class="picker">
 <p class="picker-title">Server <span id="server-version"></span></p>
@@ -52,7 +54,6 @@
 <p class="picker-title">Plugin SDK</p>
 <div class="options" id="sdk-options" role="radiogroup" aria-label="SDK platform"></div>
 <a class="button" id="sdk" href="https://github.com/CurseStoneORG/CurseStone/tree/stable/sdk">Get the SDK</a>
-</div>
 </div>
 </div>
 
@@ -82,8 +83,8 @@ cd cursestone
 <li><h3>Generate vanilla-style worlds</h3><p>A port of the MCPE 1.0.0 overworld generator with biomes, rivers, mesas and villages, plus a Nether with portals.</p></li>
 <li><h3>Run several worlds</h3><p>Worlds load, unload and tick independently, and plugins move players between them.</p></li>
 <li><h3>Pick a world format</h3><p>Anvil by default, or LevelDB, set in <code>cursestone.yml</code>.</p></li>
+<li><h3>Drive it remotely</h3><p>The Source RCON console runs every server command over TCP for panels and scripts, on <code>rcon.port</code>.</p></li>
 <li><h3>Diagnose problems</h3><p><code>/status</code> for a quick look, <code>/workbench</code> for TPS, tick timing, packet logs and RakNet counters.</p></li>
-<li><h3>Limit abuse</h3><p>Per-source packet budgets, handshake limits and pacing of repeat offenders.</p></li>
 </ul>
 </section>
 
