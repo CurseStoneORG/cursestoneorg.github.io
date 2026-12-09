@@ -9,6 +9,17 @@ The `server` and `player` globals. Everything here is keyed by player name: a ca
 | Function | Description |
 | --- | --- |
 | `server.broadcast(msg)` | Chat line to every connected player. Trusted. |
+| `server.broadcastTip(msg)` | Tip line to every connected player. Trusted. |
+| `server.broadcastPopup(msg)` | Popup line to every connected player. Trusted. |
+| `server.dispatchCommand(line)` | Runs the line as the console through the real command map; `false` on an empty line or a failed command. Trusted. |
+| `server.shutdown()` | Stops the server the way `/stop` does: the current tick finishes, players are disconnected and the worlds are saved. Trusted. |
+| `server.getDifficulty()` | The difficulty, `0` peaceful to `3` hard. |
+| `server.setDifficulty(d)` | Sets the difficulty, clamped to `0..3`, and tells every connected client. Trusted. |
+| `server.getDefaultGamemode()` | The game mode new players spawn into. |
+| `server.ip()` / `server.port()` | The address and port the listener accepts on. |
+| `server.motd()` / `server.maxPlayers()` | The configured server list name and player limit. |
+| `server.tps()` / `server.mspt()` / `server.currentTick()` | Rolling TPS, mean tick cost in milliseconds and uptime in ticks. |
+| `server.plugins()` | One `{name, author, version, kind, enabled}` row per loaded plugin, Lua and native alike. |
 | `server.players()` | The names of every online player. |
 | `server.getPlayer(name)` | The player handle, or `nil` when nobody is online under that name. |
 | `server.worlds()` | The names of the loaded worlds. |
@@ -55,6 +66,19 @@ Every function takes the player name as its first argument and returns `false` (
 | `player.setMotion(name, x, y, z)` | Pushes the player, for knockback and launches. Trusted. |
 | `player.playSound(name, sound, x, y, z, pitch)` | Plays one catalog sound at the position for this player; `pitch` `0` keeps the client default. |
 | `player.kill(name)` | Kills through the normal death pipeline (death screen, drops, event). Trusted. |
+| `player.getSkin(name)` | `id` and raw RGBA `data` of the current skin; `nil` when nobody is online under the name. |
+| `player.getAddress(name)` | The address the player logged in from. Trusted. |
+| `player.getPort(name)` | The client port of the login. Trusted. |
+| `player.getPing(name)` | Round-trip time in milliseconds; `0` until the first keepalive pong. Trusted. |
+| `player.getUniqueId(name)` | The UUID the login handed out. Trusted. |
+| `player.getGamemode(name)` | The current game mode. |
+| `player.setGamemode(name, gm)` | The switch behind `/gamemode`: fires the cancellable `PlayerGamemodeChange` event. Trusted. |
+| `player.addEffect(name, id, ticks, amplifier)` | Applies an effect; `amplifier` defaults to `0`. `false` for an unknown target or id, a non-positive duration, or when the running effect is at least as strong. Trusted. |
+| `player.removeEffect(name, id)` | Removes the effect; `true` when the player had it. Trusted. |
+| `player.hasEffect(name, id)` | Whether the effect is running. |
+| `player.getEffect(name, id)` | `{id, name, duration, amplifier}` of the running effect, or `nil`. |
+| `player.getEffects(name)` | The list of those tables; `nil` when nobody is online under the name. |
+| `player.clearEffects(name)` | Removes every effect. Trusted. |
 
 ```lua
 commands.register("feed", { description = "Refill your hunger" }, function(sender)
@@ -62,6 +86,17 @@ commands.register("feed", { description = "Refill your hunger" }, function(sende
     commands.reply(sender, "Fed")
 end)
 ```
+
+## Effects
+
+Effect ids are the vanilla ids and every id registered through `registries.registerEffect`, see [Registries](@lua-registries). The `effects` global is the catalog the player and world surfaces take their ids from:
+
+| Function | Description |
+| --- | --- |
+| `effects.list()` | Every known effect as `{id, name, color, bad, instant, custom}` rows, vanilla first. |
+| `effects.get(id)` | One row, or `nil` for an unknown id. |
+
+`color` is the particle tint as a number, `bad` marks harmful effects, `instant` the ones that fire once, and `custom` is `true` for ids a plugin registered.
 
 ## The player handle
 
@@ -75,6 +110,7 @@ end)
 | `p.position` | `x`, `y`, `z` of the feet. |
 | `p.health` | Current health. |
 | `p.world` | The player's world handle. Trusted. |
+| `p.address`, `p.port`, `p.ping`, `p.uniqueId` | Login address and port, round-trip time in milliseconds (`0` until the first keepalive pong) and the login UUID. Trusted. |
 | `p:sendMessage(msg)` | Chat line to the player. |
 | `p:setHealth(hp)` | Sets health. Trusted. |
 | `p:teleport(x, y, z)` | Teleports. Trusted. |

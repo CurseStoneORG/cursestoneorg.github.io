@@ -29,6 +29,9 @@ path: native/server-api
 | --- | --- |
 | `getPlayer(name)` | The online player with that exact name, or `nullptr`. |
 | `getOnlinePlayers()` | Snapshot of every online player. |
+| `getSkin(name)` | The skin pair copied out of the player's own storage: the skin id and the raw RGBA bytes, both by value so the result outlives the call. Both strings empty when no online player answers to the name. |
+
+The facade hands out the real `cursestone::Player`: `getAddress()`, `port()`, `getPing()` and `getUniqueId()` read the login data and the session round-trip time, `0` until the first keepalive pong.
 
 ## Plugins and services
 
@@ -43,12 +46,19 @@ Cross-plugin services are registered and looked up through the registries, see [
 | Member | Description |
 | --- | --- |
 | `broadcast(msg)` | Chat line to every connected player. |
+| `broadcastTip(msg)` | Tip line to every connected player. |
+| `broadcastPopup(msg)` | Popup line to every connected player. |
 | `dispatchCommand(line)` | Runs `"/line"` as the console; `false` when the command failed. |
+| `getIp()` / `getPort()` | The bind address and UDP port the listener accepts on. |
 | `getMotd()` | The configured message of the day. |
 | `getMaxPlayers()` | The configured player limit. |
 | `getTps()` | Rolling TPS, `0..20`. |
 | `getMspt()` | Mean tick cost in milliseconds. |
 | `getCurrentTick()` | Uptime in server ticks, 20 per second. |
+| `getDifficulty()` | The world difficulty, `0` peaceful to `3` hard. |
+| `setDifficulty(d)` | Sets the difficulty, clamped to `0..3`, and re-syncs every connected client. |
+| `getDefaultGamemode()` | The game mode new players spawn into, `0` survival to `3` spectator. |
+| `shutdown()` | Stops the server: players are disconnected and the worlds are saved. |
 
 ## Beyond the facade
 

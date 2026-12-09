@@ -83,6 +83,11 @@ A floating text is an invisible carrier whose nametag is the text; `\n` splits i
 | `world:damageEntity(id, amount)` | Pushes the amount through the normal damage pipeline. Trusted. |
 | `world:setEntityNameTag(id, tag)` / `world:getEntityNameTag(id)` | The nametag of a mob. Trusted. |
 | `world:getEntitySkin(id)` / `world:setEntitySkin(id, skin)` | The skin data of a human-shaped entity. Trusted. |
+| `world:addEntityEffect(eid, id, ticks, amplifier)` | Applies an effect to a mob; `amplifier` defaults to `0`. `false` for an unknown id, a non-positive duration, or when the running effect is at least as strong. Trusted. |
+| `world:removeEntityEffect(eid, id)` | Removes the effect; `true` when the mob had it. Trusted. |
+| `world:hasEntityEffect(eid, id)` / `world:getEntityEffect(eid, id)` | Whether the effect is running, and its `{id, name, duration, amplifier}` row. |
+| `world:getEntityEffects(eid)` | The list of those rows. |
+| `world:clearEntityEffects(eid)` | Removes every effect. Trusted. |
 | `world:lookAt(id, x, y, z)` | Turns a mob toward the point. Trusted. |
 | `world:setEntityNoAi(id, noAi)` / `world:getEntityNoAi(id)` | Freezes or unfreezes mob behavior. Trusted. |
 | `world:createExplosion(x, y, z, power)` | A standard explosion with block damage and knockback. Trusted. |

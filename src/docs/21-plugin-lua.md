@@ -63,7 +63,7 @@ The API is exposed as global tables. A call on a global uses a dot, for example 
 | Page | Globals |
 | --- | --- |
 | [Core: log, plugin and data](@lua-core) | `log`, `plugin`, `import`, `data` |
-| [Server and players](@lua-players) | `server`, `player`, the player handle |
+| [Server and players](@lua-players) | `server`, `player`, `effects`, the player handle |
 | [Worlds and entities](@lua-worlds) | world handles, `sounds` |
 | [Scheduler and commands](@lua-scheduler-commands) | `scheduler`, `commands` |
 | [Registries](@lua-registries) | `registries` |

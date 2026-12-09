@@ -33,6 +33,18 @@ bool ok = cs::registries::registerEntityType(
 | `registerEffect(plugin, id, name)` | Registers a custom effect id; the vanilla ids stay reserved. |
 | `isValidEffectId(id)` | True for the vanilla ids and every registered custom id. |
 
+## The effect catalog
+
+`cs::effects`, declared in `cursestone/Effects.h`, reads the effect ids and builds effect instances for `Living::addEffect` and `World::addMobEffect`:
+
+| Function | Description |
+| --- | --- |
+| `effects.info(id, out)` | Fills the `EffectInfo` (`id`, `name`, `color`, `bad`, `instant`, `custom`) when the id is known; `true` for the vanilla ids and every registered custom id. |
+| `effects.list()` | Every known effect, vanilla ids first. |
+| `effects.create(id, durationTicks, amplifier)` | A validated effect, or null for an unknown id or a non-positive duration. The duration clamps to 20,000,000 ticks and the amplifier to `0..255`. |
+
+Custom effects carry no gameplay of their own: the server stores, syncs and expires them like any other effect, and the plugin drives what they do from `EntityEffectEvent` and `EntityEffectRemoveEvent`, see [Native API: events](@native-events).
+
 ## Commands
 
 ```cpp

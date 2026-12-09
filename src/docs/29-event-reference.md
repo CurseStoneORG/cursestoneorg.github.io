@@ -48,10 +48,12 @@ Every event with its fields. Lua plugins receive the fields as the table of the 
 | `EntityDamage` | `entity`, `amount` (writable), `cause`, `finalDamage`, `modifiers` (writable rates: `base`, `resistance`, `armor`, `protection`, `strength`, `weakness`) | `EntityDamageEvent` | Yes |
 | `EntityDamageByEntity` | `EntityDamage` fields plus `damager` and `knockback` (writable) | `EntityDamageByEntityEvent` | Yes |
 | `EntityCombustByEntity` | `entity`, `damager`, `duration` (writable) | `EntityCombustByEntityEvent` | Yes |
+| `EntityEffect` | `entity`, `effectId`, `duration`, `amplifier` | `EntityEffectEvent` | Yes |
+| `EntityEffectRemove` | `entity`, `effectId`, `amplifier`, `expired` | `EntityEffectRemoveEvent` | No |
 | `EntityDeath` | `entity`, `entityName`, `entityType`, `cause`, `damager` | `EntityDeathEvent` | No |
 | `MobAI` | `entity`, `entityName`, `entityType`, `x`, `y`, `z` | `MobAIEvent` | Yes |
 
-`EntityDeath` fires after the lethal damage: cancel `EntityDamage` instead. Cancelling `MobAI` parks the body for the tick, without goals or movement.
+`EntityDeath` fires after the lethal damage: cancel `EntityDamage` instead. Cancelling `MobAI` parks the body for the tick, without goals or movement. The effect events fire for players and for world mobs alike: `entity` carries the player name or the `eid:<id>` form, with `entityName` and `entityType` beside it for a mob. Cancelling `EntityEffect` stops the application; `EntityEffectRemove` reports the removal, and `expired` says whether the effect ran out.
 
 ## Inventory
 
@@ -77,7 +79,7 @@ The rest of the event classes fire on the bus and are reachable with `EventManag
 | Player | `PlayerTeleportEvent`, `PlayerItemConsumeEvent` |
 | Network | `PacketReceiveEvent`, `PacketSendEvent` |
 | Block | `BlockUpdateEvent`, `BlockBurnEvent`, `BlockFormEvent`, `BlockGrowEvent`, `BlockSpreadEvent`, `LeavesDecayEvent`, `SignChangeEvent` |
-| Entity | `EntitySpawnEvent`, `EntityDespawnEvent`, `EntityRegainHealthEvent`, `EntityEffectEvent`, `EntityExplosionEvent`, `EntityTeleportEvent`, `EntityPortalEnterEvent`, `ProjectileLaunchEvent`, `ProjectileHitEvent` |
+| Entity | `EntitySpawnEvent`, `EntityDespawnEvent`, `EntityRegainHealthEvent`, `EntityExplosionEvent`, `EntityTeleportEvent`, `EntityPortalEnterEvent`, `ProjectileLaunchEvent`, `ProjectileHitEvent` |
 | Inventory | `InventoryTransactionEvent`, `InventoryPickupItemEvent`, `CraftItemEvent`, `FurnaceBurnEvent`, `FurnaceSmeltEvent` |
 | World | `ChunkLoadEvent`, `ChunkUnloadEvent`, `ChunkPopulateEvent`, `WeatherChangeEvent` |
 | Plugin | `PluginEnableEvent`, `PluginDisableEvent` |

@@ -17,9 +17,16 @@ CurseStone reads two files from its data folder: `server.properties` for the bas
 | `white-list` | `false` | Only listed players can join. |
 | `online-mode` | `false` | Authentication mode. |
 | `view-distance` | `8` | Render distance in chunks. |
+| `rcon.enabled` | `false` | Remote console on or off. |
+| `rcon.port` | `25575` | Port the remote console listens on. |
+| `rcon.password` | empty | Password remote console clients authenticate with. |
 | `max-mobs` | `1000000` | Ceiling of the mob record map. Records exist only for chunks that players have loaded, so this bounds worst-case memory at about 200 bytes per record, not tick cost. |
 | `world-name` | `world` | Name of the default world. |
 | `world-seed` | empty | World seed. Empty or `0` selects a random seed. |
+
+## Remote console
+
+With `rcon.enabled=true` and a non-empty `rcon.password`, the server accepts remote console clients on `rcon.port`. The console speaks the Source RCON protocol over TCP, so any standard RCON client works: the client authenticates with `rcon.password` and then sends commands that run exactly as if they were typed into the server console, with the command output returned as the response. Without the password, or with `rcon.enabled=false`, the console stays off. A port that cannot bind only disables the console; the server starts anyway.
 
 ## cursestone.yml
 
