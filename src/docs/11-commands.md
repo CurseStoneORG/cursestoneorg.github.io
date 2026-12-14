@@ -26,7 +26,9 @@ Commands run from the console or from a player in game. Most of them need a perm
 | `/give` | Give items to a player. |
 | `/effect` | Add or remove potion effects. The effect is an id or a name. |
 | `/time <set\|add\|get> [value]` | Set, advance or read the time. |
+| `/seed` | Show the world seed: for a player, the seed of the world they are in; from the console, the default world's. |
 | `/weather` | Set the weather. |
+| `/title <player> <title\|subtitle\|actionbar\|clear\|reset\|times> ...` | Display an on-screen title, subtitle or action bar text for a player, and clear, reset or time them. |
 
 Run a command without arguments to see its exact usage.
 
