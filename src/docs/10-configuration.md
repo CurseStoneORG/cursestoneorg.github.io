@@ -2,7 +2,7 @@ title: Configuration
 section: Server
 path: server/configuration
 ---
-CurseStone reads two files from its data folder: `server.properties` for the basic settings and `cursestone.yml` for the advanced ones. Both are created on the first start, and a missing option is filled in with its default.
+CurseStone reads two files from its data folder: `server.properties` for the basic settings and `cursestone.yml` for the advanced ones. Both are created on the first start, and a missing option is filled in with its default. Resource packs live in their own folder with a `packs.yml`; see [Resource packs](@resource-packs).
 
 ## server.properties
 
