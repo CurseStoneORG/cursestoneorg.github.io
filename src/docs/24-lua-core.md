@@ -27,7 +27,7 @@ Every line is prefixed with `[<plugin name>] ` and lands on the console and in t
 | `plugin.name` | This plugin's name from the manifest. |
 | `plugin.version` | This plugin's version. |
 | `plugin.author` | This plugin's author. |
-| `plugin.api` | The server plugin API version, for example `"2.0.0"`. |
+| `plugin.api` | The server plugin API version, for example `"2.0.1"`. |
 | `plugin.include(path)` | Loads another Lua file of this plugin. The path is relative to the plugin folder and exact (`"src/lib/util.lua"`); the result is cached, so repeated calls run the file once. |
 | `plugin.getResource(name)` | Reads `resources/<name>` inside the plugin folder and returns its content, or `nil` plus a reason. `resources/` is the only valid resource folder. |
 | `plugin.saveResource(name, replace)` | Copies `resources/<name>` into the plugin's data folder, creating parent folders. `replace` overwrites an existing file. Returns `true`, or `false` plus a reason. |

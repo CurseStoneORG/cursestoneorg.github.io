@@ -2,7 +2,7 @@ title: Configuration
 section: Server
 path: server/configuration
 ---
-CurseStone reads two files from its data folder: `server.properties` for the basic settings and `cursestone.yml` for the advanced ones. Both are created on the first start, and a missing option is filled in with its default.
+CurseStone reads two files from its data folder: `server.properties` for the basic settings and `cursestone.yml` for the advanced ones. Both are created on the first start, and a missing option is filled in with its default. Resource packs live in their own folder with a `packs.yml`; see [Resource packs](@resource-packs).
 
 ## server.properties
 
@@ -38,6 +38,7 @@ With `rcon.enabled=true` and a non-empty `rcon.password`, the server accepts rem
 | `async-workers` | `8` | Threads of the async task pool, shared by chunk generation, encoding, compression and saves. `0` uses one thread per CPU core, which suits phones and small panels. |
 | `autosave-ticks` | `6000` | Ticks between automatic saves. 6000 ticks are five minutes at 20 TPS. |
 | `debug-mode` | `false` | Shows all debug output in the console: packet traces, RakNet diagnostics, hexdumps and verbose gameplay traces. |
+| `client-debug` | `false` | Logs every packet each client sends or receives as a `[CLIENT-DEBUG]` line with the packet name and size. The lines appear in the debug output, so `debug-mode` must be on to see them. |
 | `plugin-packet-hooks` | `false` | Lets plugins arm the optional packet receive and send hooks. Each plugin must also opt in at runtime. Keep it off unless you trust every plugin. |
 | `console-color` | `auto` | `auto` colors the console when stdout is a terminal, `always` forces ANSI colors, `never` writes plain text. |
 | `plugin-instruction-limit` | `1000000` | Lua instructions per call. `0` is unlimited. |
